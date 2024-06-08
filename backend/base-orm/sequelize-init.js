@@ -1,0 +1,384 @@
+// configurar ORM sequelize
+const { Sequelize, DataTypes } = require("sequelize");
+//const sequelize = new Sequelize("sqlite:" + process.env.base );
+const sequelize = new Sequelize("sqlite:" + "./.data/clinica.db");
+
+// definicion del modelo de datos
+const pacientes = sequelize.define(
+  "pacientes",
+  {
+    IdPaciente: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true,
+    },
+    NumDoc: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      validate: {
+        notNull: {
+          args: true,
+          msg: "DNI es requerido",
+        }
+      }
+    },
+    Nombre: {
+      // todo evitar que string autocomplete con espacios en blanco, debería ser varchar sin espacios
+      type: DataTypes.STRING(30),
+      allowNull: false,
+      validate: {
+        notEmpty: {
+          args: true,
+          msg: "Nombre es requerido",
+        },
+        len: {
+          args: [2, 30],
+          msg: "Nombre debe ser tipo caracteres, entre 5 y 30 de longitud",
+        },
+      },
+    },
+    Apellido: {
+      // todo evitar que string autocomplete con espacios en blanco, debería ser varchar sin espacios
+      type: DataTypes.STRING(30),
+      allowNull: false,
+      validate: {
+        notEmpty: {
+          args: true,
+          msg: "Apellido es requerido",
+        },
+        len: {
+          args: [2, 30],
+          msg: "Apellido debe ser tipo caracteres, entre 5 y 30 de longitud",
+        },
+      },
+    },
+    Mail: {
+      type: DataTypes.STRING(30),
+      allowNull: false,
+      validate: {
+        notEmpty: {
+          args: true,
+          msg: "Email es requerido",
+        },
+        isEmail: {
+          args: true,
+          msg: "Debe ser un email válido",
+        },
+      },
+    },
+    FechaNac: {
+      type: DataTypes.STRING,
+      allowNull: false,
+      validate: {
+        notNull: {
+          args: true,
+          msg: "Fecha Nacimiento es requerido",
+        }
+      }
+    },
+    Provincia: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      references: {
+        model: 'provincias',
+        key: 'IdProvincia'        
+      }
+    },
+    Direcc:{
+      // todo evitar que string autocomplete con espacios en blanco, debería ser varchar sin espacios
+      type: DataTypes.STRING(50),
+      allowNull: false,
+      validate: {
+        notEmpty: {
+          args: true,
+          msg: "Dirección es requerido",
+        },
+        len: {
+          args: [10, 50],
+          msg: "Dirección debe ser tipo caracteres, entre 10 y 50 de longitud",
+        },
+      },
+    },
+  },
+  {
+    timestamps: false,
+  }
+);
+
+const provincias = sequelize.define(
+  "provincias",
+  {
+    IdProvincia: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true,
+    }, 
+    Nombre: {
+      // todo evitar que string autocomplete con espacios en blanco, debería ser varchar sin espacios
+      type: DataTypes.STRING(30),
+      allowNull: false,
+      validate: {
+        notEmpty: {
+          args: true,
+          msg: "Nombre es requerido",
+        },
+        len: {
+          args: [5, 30],
+          msg: "Nombre debe ser tipo caracteres, entre 5 y 30 de longitud",
+        },
+      },
+    },
+  }
+)
+
+const medicos = sequelize.define(
+  "medicos",
+  {
+    Matricula: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+    },
+    NumDoc: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      validate: {
+        notNull: {
+          args: true,
+          msg: "DNI es requerido",
+        }
+      }
+    },
+    Nombre: {
+      type: DataTypes.STRING(30),
+      allowNull: false,
+      validate: {
+        notEmpty: {
+          args: true,
+          msg: "Nombre es requerido",
+        },
+        len: {
+          args: [2, 30],
+          msg: "Nombre debe ser tipo caracteres, entre 5 y 30 de longitud",
+        },
+      },
+    },
+    Apellido: {
+      // todo evitar que string autocomplete con espacios en blanco, debería ser varchar sin espacios
+      type: DataTypes.STRING(30),
+      allowNull: false,
+      validate: {
+        notEmpty: {
+          args: true,
+          msg: "Apellido es requerido",
+        },
+        len: {
+          args: [2, 30],
+          msg: "Apellido debe ser tipo caracteres, entre 5 y 30 de longitud",
+        },
+      },
+    },
+    Especialidad:{
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      references: {
+        model: 'especialidades',
+        key: 'IdEspecialidad'        
+      }
+    },
+  }
+)
+
+const especialidades = sequelize.define(
+  "especialidades",
+  {
+    IdEspecialidad: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true,
+    },
+    Nombre: {
+      type: DataTypes.STRING(30),
+      allowNull: false,
+      validate: {
+        notEmpty: {
+          args: true,
+          msg: "Nombre es requerido",
+        },
+        len: {
+          args: [5, 30],
+          msg: "Nombre debe ser tipo caracteres, entre 5 y 30 de longitud",
+        },
+      },
+    },  
+  },
+)
+
+const tratamientos = sequelize.define(
+  "tratamientos",
+  {
+    IdTratamiento: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true,
+    },
+    Descripcion: {
+      type: DataTypes.STRING(150),
+      allowNull: false,
+      validate: {
+        notEmpty: {
+          args: true,
+          msg: "Descripción es requerido",
+        },
+        len: {
+          args: [30, 150],
+          msg: "Descripcion debe ser tipo caracteres, entre 30 y 150 de longitud",
+        },
+      },
+    },
+    Medico : {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      references: {
+        model: 'medicos',
+        key: 'Matricula'
+      }
+    },
+    Paciente : {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      references: {
+        model: 'pacientes',
+        key: 'IdPaciente'
+      }
+    },
+  },
+)
+
+const obra_social = sequelize.define(
+  "obraSocial",
+  {
+    IdObraSocial: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true,
+    },
+    Nombre: {
+      type: DataTypes.STRING(10),
+      allowNull: false,
+      validate: {
+        notEmpty: {
+          args: true,
+          msg: "Nombre es requerido",
+        },
+        len: {
+          args: [2, 10],
+          msg: "Nombre debe ser tipo caracteres, entre 2 y 10 de longitud",
+        },
+      },
+    },
+  },
+)
+
+const sucursales = sequelize.define(
+  "sucursales", 
+  {
+    IdSucursal: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true,
+    },
+    Nombre: {
+      type: DataTypes.STRING(50),
+      allowNull: false,
+      validate: {
+        notEmpty: {
+          args: true,
+          msg: "Nombre es requerido",
+        },
+        len: {
+          args: [10, 50],
+          msg: "Nombre debe ser tipo caracteres, entre 10 y 50 de longitud",
+        },
+      },
+    },
+    Provincia: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      references: {
+        model: 'provincias',
+        key: 'IdProvincia'        
+      }
+    },
+    Direcc:{
+      // todo evitar que string autocomplete con espacios en blanco, debería ser varchar sin espacios
+      type: DataTypes.STRING(50),
+      allowNull: false,
+      validate: {
+        notEmpty: {
+          args: true,
+          msg: "Dirección es requerido",
+        },
+        len: {
+          args: [10, 50],
+          msg: "Dirección debe ser tipo caracteres, entre 10 y 50 de longitud",
+        },
+      },
+    },
+  }
+)
+
+const servicios = sequelize.define(
+  "servicios",
+  {
+    IdServicio: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true,
+    },
+    Descripcion: {
+      type: DataTypes.STRING(40),
+      allowNull: false,
+      validate: {
+        notEmpty: {
+          args: true,
+          msg: "Descripción es requerido",
+        },
+        len: {
+          args: [10, 40],
+          msg: "Descripcion debe ser tipo caracteres, entre 10 y 40 de longitud",
+        },
+      },
+    },
+    NroTelefono: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      validate: {
+        notNull: {
+          args: true,
+          msg: "NroTelefono es requerido",
+        }
+      }
+    },
+    Horarios: {
+      type: DataTypes.STRING(30),
+      allowNull: false,
+      validate: {
+        notEmpty: {
+          args: true,
+          msg: "Horarios es requerido",
+        },
+        len: {
+          args: [10, 30],
+          msg: "Horarios debe ser tipo caracteres, entre 10 y 30 de longitud",
+        },
+      },
+    },
+  }
+)
+
+module.exports = {
+  sequelize,
+  articulosfamilias,
+  articulos,
+};
+
