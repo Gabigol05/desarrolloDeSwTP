@@ -1,7 +1,7 @@
 // configurar ORM sequelize
 const { Sequelize, DataTypes } = require("sequelize");
 //const sequelize = new Sequelize("sqlite:" + process.env.base );
-const sequelize = new Sequelize("sqlite:" + "./.data/clinica.db");
+const sequelize = new Sequelize("sqlite:" + "../.data/clinica.db");
 
 // definicion del modelo de datos
 const pacientes = sequelize.define(
@@ -326,7 +326,7 @@ const sucursales = sequelize.define(
     },
   }
 )
-
+console.log("antes de servicios");
 const servicios = sequelize.define(
   "servicios",
   {
@@ -378,7 +378,12 @@ const servicios = sequelize.define(
 
 module.exports = {
   sequelize,
-  articulosfamilias,
-  articulos,
+  pacientes,
+  provincias,
+  medicos,
+  especialidades,
+  tratamientos,
+  obra_social,
+  sucursales,
+  servicios,
 };
-
