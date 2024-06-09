@@ -19,7 +19,17 @@ app.listen(port, () => {
     console.log(`sitio escuchando en el puerto ${port}`);
 });
 
-module.exports = app; // para testing
+const pacientesRouter = require("./routes/pacientes");
+app.use(pacientesRouter);
+
+const seguridadRouter = require("./routes/seguridad");
+app.use(seguridadRouter);
+
+
+/*faltan implementar estas rutas...........
+const provinciasRouter = require("./routes/provincias");
+app.use(provinciasRouter);*/
+module.exports = app; 
 
 
 /*

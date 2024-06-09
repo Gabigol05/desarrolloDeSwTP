@@ -1,30 +1,24 @@
-const sqlite3 = require('sqlite3').verbose();
-const path = require('path');
+const db = require("aa-sqlite");
 
-const DB_PATH = path.join(__dirname, '../.data/clinica.db');
+async function CrearBaseSiNoExiste() {
 
-const db = new sqlite3.Database(DB_PATH, (err) => {
-    if (err) {
-        console.error("Error al abrir la base de datos:", err.message);
-        throw err;
-    }
-    console.log(`Base de datos SQLite abierta en ${DB_PATH}`);
-});
+    await db.open("./.data/clinica.db");
 
-const CrearBaseSiNoExiste = () => {
-    db.serialize(() => {
-        // Crear la tabla de usuarios
-        db.run(`
-            CREATE TABLE IF NOT EXISTS usuarios (
-                IdUsuario INTEGER PRIMARY KEY AUTOINCREMENT,
-                Nombre TEXT NOT NULL UNIQUE,
-                Clave TEXT NOT NULL,
-                Rol TEXT NOT NULL
-            )
-        `);
+    let existe = false;
+    let res = null;
 
+    res = await db.get(
+        "SELECT count(*) as contar FROM sqlite_schema WHERE type = 'table' and name= 'usuarios'",
+        []
+    );
+    if (res.contar > 0) existe = true;
+    if (!existe) {
+        await db.run(
+        "CREATE table usuarios( IdUsuario INTEGER PRIMARY KEY AUTOINCREMENT, Nombre text NOT NULL UNIQUE, Clave text NOT NULL, Rol text NOT NULL);"
+        );
+        console.log("tabla usuarios creada!");
         // Insertar datos en la tabla de usuarios
-        db.run(`
+        await db.run(`
             INSERT INTO usuarios (Nombre, Clave, Rol) VALUES
             ('recepcion@gmail.com', '123', 'admin'),
             ('juan@gmail.com', '123', 'paciente')
@@ -35,40 +29,34 @@ const CrearBaseSiNoExiste = () => {
                 console.log("Datos insertados en la tabla de usuarios.");
             }
         });
-
-        // Crear la tabla de pacientes
-        db.run(`
-            CREATE TABLE IF NOT EXISTS pacientes (
-                IdPaciente INTEGER PRIMARY KEY AUTOINCREMENT,
-                NumDoc INTEGER NOT NULL,
-                Nombre TEXT NOT NULL,
-                Apellido TEXT NOT NULL,
-                Mail TEXT NOT NULL,
-                FechaNac TEXT NOT NULL,
-                IdProvincia INTEGER NOT NULL,
-                Direccion TEXT NOT NULL,
-                FOREIGN KEY (IdProvincia) REFERENCES provincias(IdProvincia)
-            )
-        `);
-
-        // Insertar datos en la tabla de pacientes
-        db.run(`
-            INSERT INTO pacientes (NumDoc, Nombre, Apellido, Mail, FechaNac, IdProvincia, Direccion) VALUES
-            (45593522, 'Valentina', 'Reineri', 'valer@hotmail.com', '2004-05-03', 1, 'calle 123'),
-            (44805968, 'Natalia', 'Rodriguez', 'natir@outlook.com', '2003-06-09', 2, 'callejon 858'),
-            (45657296, 'Juan', 'schurrer', 'juan@gmail.com', '2003-10-03', 3, 'pasaje 123')
+    }
+        
+    existe = false;
+    res = await db.get(
+      "SELECT count(*) as contar FROM sqlite_schema WHERE type = 'table' and name= 'pacientes'",
+      []
+    );
+    if (res.contar > 0) existe = true;
+    if (!existe) {
+      await db.run(
+        "CREATE table pacientes( IdPaciente INTEGER PRIMARY KEY AUTOINCREMENT,NumDoc INTEGER NOT NULL, Nombre TEXT NOT NULL, Apellido TEXT NOT NULL, Mail TEXT NOT NULL, FechaNac TEXT NOT NULL, Provincia INTEGER NOT NULL, Direcc TEXT NOT NULL , FOREIGN KEY (Provincia) REFERENCES provincias(IdProvincia));"
+      );
+      console.log("tabla pacientes creada!");
+      await db.run(`
+        INSERT INTO pacientes (NumDoc, Nombre, Apellido, Mail, FechaNac, Provincia, Direcc) VALUES (45593522, 'Valentina', 'Reineri', 'valer@hotmail.com', '2004-05-03', 1, 'calle 123'), (44805968, 'Natalia', 'Rodriguez', 'natir@outlook.com', '2003-06-09', 2, 'callejon 858'), (45657296, 'Juan', 'schurrer', 'juan@gmail.com', '2003-10-03', 3, 'pasaje 123')
         `, (err) => {
             if (err) {
                 console.error("Error al insertar datos en la tabla de pacientes:", err.message);
             } else {
                 console.log("Datos insertados en la tabla de pacientes.");
             }
-        });
-
-        // Crear más tablas y cargar datos según sea necesario
-    });
+        }
+      );
+    }
+    db.close();
 };
-
+    
 CrearBaseSiNoExiste();
 
-module.exports = db;
+module.exports = CrearBaseSiNoExiste;
+

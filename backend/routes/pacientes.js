@@ -4,12 +4,15 @@ const db = require("../base-orm/sequelize-init");
 const { Op, ValidationError } = require("sequelize");
 const auth = require("../seguridad/auth");
 
+/*agregar auth.authenticateJWT,*/
 router.get("/api/pacientes", auth.authenticateJWT, async function (req, res, next) {
 
-    const { rol } = res.locals.user;
+    
+      /*
+      const { rol } = res.locals.user;
     if (rol !== "admin") {
       return res.status(403).json({ message: "usuario no autorizado!" });
-      /*
+
       const { idPaciente } = res.locals.user; // Asumimos que el token JWT incluye idPaciente
 
   let paciente = await db.pacientes.findOne({
@@ -32,9 +35,7 @@ router.get("/api/pacientes", auth.authenticateJWT, async function (req, res, nex
 
   res.json(paciente);
 });
-      */
-    }
-
+    }*/
   let where = {};
   if (req.query.Nombre != undefined && req.query.Nombre !== "") {
     where.Nombre = {
