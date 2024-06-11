@@ -11,6 +11,10 @@ const pacientes = sequelize.define(
       type: DataTypes.INTEGER,
       primaryKey: true,
       autoIncrement: true,
+      references: {
+        model: 'usuarios',
+        key: 'IdUsuario'        
+      }
     },
     NumDoc: {
       type: DataTypes.INTEGER,
@@ -104,6 +108,79 @@ const pacientes = sequelize.define(
     timestamps: false,
   }
 );
+
+const usuarios = sequelize.define(
+  "usuarios",
+  {
+    IdUsuario: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true,
+    },
+    Nombre: {
+      type: DataTypes.STRING(30),
+      allowNull: false,
+      validate: {
+        notEmpty: {
+          args: true,
+          msg: "Nombre es requerido",
+        },
+        len: {
+          args: [5, 30],
+          msg: "Nombre debe ser tipo caracteres, entre 5 y 30 de longitud",
+        },
+      },
+    },
+    Clave: {
+      type: DataTypes.STRING(30),
+      allowNull: false,
+      validate: {
+        notEmpty: {
+          args: true,
+          msg: "Clave es requerido",
+        },
+        len: {
+          args: [2, 10],
+          msg: "Clave debe ser tipo caracteres, entre 5 y 30 de longitud",
+        },
+      },
+    },
+    Rol: {
+      type: DataTypes.STRING(30),
+      allowNull: false,
+      validate: {
+        notEmpty: {
+          args: true,
+          msg: "Rol es requerido",
+        },
+        len: {
+          args: [5, 30],
+          msg: "Rol debe ser tipo caracteres, entre 5 y 30 de longitud",
+        },
+      },
+    },
+    Idp: {
+      type: DataTypes.INTEGER,
+      allowNull: true,
+      references: {
+        model: 'pacientes',
+        key: 'IdPaciente'
+      }
+    },
+    Idm: {
+      type: DataTypes.INTEGER,
+      allowNull: true,
+      references: {
+        model: 'medicos',
+        key: 'Matricula'
+      }
+    },
+  },
+  {
+    timestamps: false,
+  }
+);
+
 
 const provincias = sequelize.define(
   "provincias",
@@ -379,6 +456,8 @@ const servicios = sequelize.define(
 
 medicos.belongsTo(especialidades, { foreignKey: 'Especialidad' });
 especialidades.hasMany(medicos, { foreignKey: 'Especialidad' });
+usuarios.belongsTo(pacientes, { foreignKey: 'Idp' });
+usuarios.belongsTo(medicos, { foreignKey: 'Idm' });
 
 
 module.exports = {
@@ -391,4 +470,5 @@ module.exports = {
   obra_social,
   sucursales,
   servicios,
+  usuarios,
 };

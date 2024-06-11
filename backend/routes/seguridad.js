@@ -2,41 +2,33 @@ const express = require("express");
 const router = express.Router();
 const jwt = require("jsonwebtoken");
 const auth = require("../seguridad/auth");
+const db = require("../base-orm/sequelize-init");
+const { Op } = require("sequelize");
 
-const users = [
-  {
-    usuario: "recepcion@gmail.com",
-    clave: "123",
-    rol: "admin",
-  },
-  {
-    usuario: "juan@gmail.com",
-    clave: "123",
-    rol: "paciente",
-  },
-];
 let refreshTokens = [];
 
-router.post("/api/login", (req, res) => {
-
+router.post("/api/login", async (req, res) => {
   const { usuario, clave } = req.body;
 
-  // Filter user from the users array by usuario and clave
-  const user = users.find((u) => {
-    return u.usuario === usuario && u.clave === clave;
+  // Buscar usuario en la base de datos
+  let user = await db.usuarios.findOne({
+    where: {
+      Nombre: usuario,
+      Clave: clave,
+    },
   });
 
   if (user) {
     // Generate an access token
     const accessToken = jwt.sign(
-      { usuario: user.usuario, rol: user.rol },
+      { usuario: user.Nombre, rol: user.Rol, idp: user.Idp, idm: user.Idm, idu: user.IdUsuario},
       auth.accessTokenSecret,
       { expiresIn: "60m" }
     );
 
-    // Avanzado!
+    // Generate a refresh token
     const refreshToken = jwt.sign(
-      { usuario: user.usuario, rol: user.rol },
+      { usuario: user.Nombre, rol: user.Rol, idp: user.Idp, idm: user.Idm },
       auth.refreshTokenSecret
     );
 
@@ -45,7 +37,7 @@ router.post("/api/login", (req, res) => {
     res.json({
       accessToken,
       refreshToken,
-      message: "Bienvenido " + user.usuario + "!",
+      message: "Bienvenido " + user.Nombre + "!",
     });
   } else {
     res.json({ message: "usuario or clave incorrecto" });
@@ -53,24 +45,18 @@ router.post("/api/login", (req, res) => {
 });
 
 router.post("/api/logout", (req, res) => {
-  // #swagger.tags = ['Seguridad']
-  // #swagger.summary = 'Logout: invalida el refresh token (no invalida el token actual!!!)'
-
-  // recordar que el token sigue válido hasta que expire, aquí evitamos que pueda renovarse cuando expire!
-  let message = "Logout inválido!";
   const { token } = req.body;
+  let message = "Logout inválido!";
+
   if (refreshTokens.includes(token)) {
     message = "Usuario deslogueado correctamente!";
+    refreshTokens = refreshTokens.filter((t) => t !== token);
   }
-
-  refreshTokens = refreshTokens.filter((t) => t !== token);
 
   res.json({ message });
 });
 
 router.post("/api/token", (req, res) => {
-  // #swagger.tags = ['Seguridad']
-  // #swagger.summary = 'refresh token'
   const { refreshToken } = req.body;
 
   if (!refreshToken) {
@@ -87,7 +73,7 @@ router.post("/api/token", (req, res) => {
     }
 
     const accessToken = jwt.sign(
-      { usuario: user.usuario, rol: user.rol },
+      { usuario: user.usuario, rol: user.rol, idp: user.idp, idm: user.idm },
       auth.accessTokenSecret,
       { expiresIn: "20m" }
     );
@@ -97,4 +83,5 @@ router.post("/api/token", (req, res) => {
     });
   });
 });
+
 module.exports = router;
