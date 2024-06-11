@@ -31,7 +31,7 @@ router.post("/api/login", (req, res) => {
     const accessToken = jwt.sign(
       { usuario: user.usuario, rol: user.rol },
       auth.accessTokenSecret,
-      { expiresIn: "20m" }
+      { expiresIn: "60m" }
     );
 
     // Avanzado!

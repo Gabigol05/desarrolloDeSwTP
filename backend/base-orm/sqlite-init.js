@@ -85,12 +85,12 @@ async function CrearBaseSiNoExiste() {
     if (res.contar > 0) existe = true;
     if (!existe) {
         await db.run(
-            "CREATE table medicos( Matriucula INTEGER PRIMARY KEY AUTOINCREMENT, NumDoc INTEGER NOT NULL, Nombre TEXT NOT NULL, Apellido TEXT NOT NULL, Especialidad INTEGER NOT NULL, FOREIGN KEY (Especialidad) REFERENCES especialidades(IdEspecialidad));"
+            "CREATE table medicos( Matricula INTEGER PRIMARY KEY AUTOINCREMENT, NumDoc INTEGER NOT NULL, Nombre TEXT NOT NULL, Apellido TEXT NOT NULL, Especialidad INTEGER NOT NULL, FOREIGN KEY (Especialidad) REFERENCES especialidades(IdEspecialidad));"
         );
         console.log("tabla medicos creada!");
         await db.run(`
-        INSERT INTO medicos (Matricula,NumDoc,Nombre,Apellido,Especialidad) VALUES (234018, 45589522, 'Tobias', 'Reineri', 1),(192492, 45529222, 'Gabriel', 'Cerutti', 2),
-      (128492, 20389522, 'Martina', 'Barrios', 3)`,
+        INSERT INTO medicos (NumDoc,Nombre,Apellido,Especialidad) VALUES (45589522, 'Tobias', 'Reineri', 1),(45529222, 'Gabriel', 'Cerutti', 2),
+      (20389522, 'Martina', 'Barrios', 3)`,
             (err) => {
                 if (err) {
                     console.error("Error al insertar datos en la tabla de medicos:", err.message);
@@ -138,7 +138,7 @@ async function CrearBaseSiNoExiste() {
         );
         console.log("tabla tratamientos creada!");
         await db.run(`
-        INSERT INTO tratamientos (IdTratamiento, Descripcion,Medico,Paciente) VALUES (1, 'Pediatría'),(2, 'Ginecología'),(3, 'Otorrinolaringología')
+        INSERT INTO tratamientos (Descripcion,Medico,Paciente) VALUES ('tratamiento1', 1, 1),('tratamiento2', 2, 1),('tratamiento3', 3, 2),('tratamiento4', 1, 3),('tratamiento5', 2, 3),('tratamiento6', 3, 3)
         `, (err) => {
             if (err) {
                 console.error("Error al insertar datos en la tabla de tratameintos:", err.message);
@@ -162,7 +162,7 @@ async function CrearBaseSiNoExiste() {
         );
         console.log("tabla obra sociales creada!");
         await db.run(`
-            INSERT INTO obraSocial (IdObraSocial, Nombre) VALUES (1, 'ASPURC'),(2, 'APROSS'),(3, 'OSDE')
+            INSERT INTO obraSocial (Nombre) VALUES ('ASPURC'),('APROSS'),('OSDE')
             `, (err) => {
             if (err) {
                 console.error("Error al insertar datos en la tabla de obra social:", err.message);
@@ -229,4 +229,3 @@ async function CrearBaseSiNoExiste() {
 CrearBaseSiNoExiste();
 
 module.exports = CrearBaseSiNoExiste;
-

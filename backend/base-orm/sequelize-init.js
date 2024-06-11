@@ -137,6 +137,7 @@ const medicos = sequelize.define(
     Matricula: {
       type: DataTypes.INTEGER,
       primaryKey: true,
+      autoIncrement: true
     },
     NumDoc: {
       type: DataTypes.INTEGER,
@@ -375,6 +376,10 @@ const servicios = sequelize.define(
     },
   }
 )
+
+medicos.belongsTo(especialidades, { foreignKey: 'Especialidad' });
+especialidades.hasMany(medicos, { foreignKey: 'Especialidad' });
+
 
 module.exports = {
   sequelize,

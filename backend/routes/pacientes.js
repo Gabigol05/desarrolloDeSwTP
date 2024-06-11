@@ -76,7 +76,7 @@ router.get("/api/pacientes/:id",auth.authenticateJWT, async function (req, res, 
         return res.status(403).json({ message: "usuario no autorizado!" });
       }
   
-  let items = await db.articulos.findOne({
+  let items = await db.pacientes.findOne({
     attributes: [
       "IdPaciente",
       "NumDoc",
@@ -100,7 +100,7 @@ router.post("/api/pacientes/",auth.authenticateJWT, async (req, res) => {
       }
     
   try {
-    let data = await db.articulos.create({
+    let data = await db.pacientes.create({
       IdPaciente: req.body.IdPaciente,
       NumDoc: req.body.NumDoc,
       Nombre: req.body.Nombre,
@@ -132,7 +132,7 @@ router.put("/api/pacientes/:id",auth.authenticateJWT, async (req, res) => {
       }
 
   try {
-    let item = await db.articulos.findOne({
+    let item = await db.pacientes.findOne({
       attributes: [
         "IdPaciente",
         "NumDoc",
@@ -200,16 +200,17 @@ router.delete("/api/pacientes/:id",auth.authenticateJWT, async (req, res) => {
 
   if (bajaFisica) {
     // baja fisica
-    let filasBorradas = await db.articulos.destroy({
+    let filasBorradas = await db.pacientes.destroy({
       where: { IdPaciente: req.params.id },
     });
     if (filasBorradas == 1) res.sendStatus(200);
     else res.sendStatus(404);
   } else {
     // baja lógica
+    /*
     try {
       let data = await db.sequelize.query(
-        "UPDATE articulos SET Activo = case when Activo = 1 then 0 else 1 end WHERE IdArticulo = :IdArticulo",
+        "UPDATE pacientes SET Activo = case when Activo = 1 then 0 else 1 end WHERE IdPaciente = :IdPaciente",
         {
           replacements: { IdPaciente: +req.params.id },
         }
@@ -224,7 +225,7 @@ router.delete("/api/pacientes/:id",auth.authenticateJWT, async (req, res) => {
         // si son errores desconocidos, los dejamos que los controle el middleware de errores
         throw err;
       }
-    }
+    }*/
   }
 });
 

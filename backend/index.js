@@ -25,6 +25,8 @@ app.use(pacientesRouter);
 const seguridadRouter = require("./routes/seguridad");
 app.use(seguridadRouter);
 
+const medicosRouter = require("./routes/medicos");
+app.use(medicosRouter);
 
 /*faltan implementar estas rutas...........
 const provinciasRouter = require("./routes/provincias");
