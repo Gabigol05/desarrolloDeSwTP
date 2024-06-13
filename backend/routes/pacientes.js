@@ -12,8 +12,13 @@ router.get("/api/pacientes", auth.authenticateJWT, async function (req, res, nex
 
     if (rol !== "admin") {
       // Si no es admin, obtener el idPaciente del token y buscar en la tabla pacientes
-
+      
       let paciente = await db.pacientes.findOne({
+
+        include: {
+          model: db.provincias,
+          attributes: ["Nombre"], // Solo incluir el nombre de la provincia
+        },
         attributes: [
           "IdPaciente",
           "NumDoc",
@@ -21,7 +26,6 @@ router.get("/api/pacientes", auth.authenticateJWT, async function (req, res, nex
           "Apellido",
           "Mail",
           "FechaNac",
-          "Provincia",
           "Direcc",
         ],
         where: { IdPaciente: idp },
@@ -31,7 +35,17 @@ router.get("/api/pacientes", auth.authenticateJWT, async function (req, res, nex
         return res.status(404).json({ message: "Paciente no encontrado" });
       }
 
-      return res.json(paciente);
+      return res.json(
+        {IdPaciente: paciente.IdPaciente,
+          NumDoc: paciente.NumDoc,
+          Nombre: paciente.Nombre,
+          Apellido: paciente.Apellido,
+          Provincia: paciente.provincia ? paciente.provincia.Nombre : "", // Obtener el nombre de la especialidad
+          Mail: paciente.Mail,
+          FechaNac: paciente.FechaNac,
+          Direcc: paciente.Direcc,}
+      );
+      //return res.json(paciente);
     }
 
     // Lógica para administradores
@@ -47,6 +61,11 @@ router.get("/api/pacientes", auth.authenticateJWT, async function (req, res, nex
     const Pagina = Math.max(1, parseInt(req.query.Pagina, 10) || 1);
     const TamañoPagina = 10;
     const { count, rows } = await db.pacientes.findAndCountAll({
+
+      include: {
+        model: db.provincias,
+        attributes: ["Nombre"], // Solo incluir el nombre de la provincia
+      },
       attributes: [
         "IdPaciente",
         "NumDoc",
@@ -54,7 +73,6 @@ router.get("/api/pacientes", auth.authenticateJWT, async function (req, res, nex
         "Apellido",
         "Mail",
         "FechaNac",
-        "Provincia",
         "Direcc",
       ],
       order: [["NumDoc", "ASC"]],
@@ -63,7 +81,19 @@ router.get("/api/pacientes", auth.authenticateJWT, async function (req, res, nex
       limit: TamañoPagina,
     });
 
-    return res.json({ Items: rows, RegistrosTotal: count });
+    const formattedRows = rows.map(paciente => ({
+      IdPaciente: paciente.IdPaciente,
+      NumDoc: paciente.NumDoc,
+      Nombre: paciente.Nombre,
+      Apellido: paciente.Apellido,
+      Provincia: paciente.provincia ? paciente.provincia.Nombre : "", // Obtener el nombre de la especialidad
+      Mail: paciente.Mail,
+      FechaNac: paciente.FechaNac,
+      Direcc: paciente.Direcc,
+    }));
+  
+    return res.json({ Items: formattedRows, RegistrosTotal: count })
+
 });
 
 router.get("/api/pacientes/:id",auth.authenticateJWT, async function (req, res, next) {
@@ -74,6 +104,11 @@ router.get("/api/pacientes/:id",auth.authenticateJWT, async function (req, res, 
       }
   
   let items = await db.pacientes.findOne({
+
+    include: {
+      model: db.provincias,
+      attributes: ["Nombre"], // Solo incluir el nombre de la provincia
+    },
     attributes: [
       "IdPaciente",
       "NumDoc",
@@ -81,7 +116,6 @@ router.get("/api/pacientes/:id",auth.authenticateJWT, async function (req, res, 
       "Apellido",
       "Mail",
       "FechaNac",
-      "Provincia",
       "Direcc",
     ],
     where: { IdPaciente: req.params.id },

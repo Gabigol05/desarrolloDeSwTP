@@ -86,7 +86,6 @@ router.post("/api/medicos/",auth.authenticateJWT, async (req, res) => {
     
   try {
     let data = await db.medicos.create({
-      Matricula: req.body.Matricula,
       NumDoc: req.body.NumDoc,
       Nombre: req.body.Nombre,
       Apellido: req.body.Apellido,

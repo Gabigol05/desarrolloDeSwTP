@@ -454,8 +454,23 @@ const servicios = sequelize.define(
   }
 )
 
+//paciente con provincia
+pacientes.belongsTo(provincias, { foreignKey: 'Provincia' });
+provincias.hasMany(pacientes, { foreignKey: 'Provincia' });
+
+//tratamiento con medico
+//tratamiento con paciente
+tratamientos.belongsTo(medicos, { foreignKey: 'Medico' });
+tratamientos.belongsTo(pacientes, { foreignKey: 'Paciente' });
+
+//sucursal con provincia
+sucursales.belongsTo(provincias, { foreignKey: 'Provincia' });
+provincias.hasMany(sucursales, { foreignKey: 'Provincia' });
+//medico con especialidad
 medicos.belongsTo(especialidades, { foreignKey: 'Especialidad' });
 especialidades.hasMany(medicos, { foreignKey: 'Especialidad' });
+//usuario con paciente
+//usuario con medico
 usuarios.belongsTo(pacientes, { foreignKey: 'Idp' });
 usuarios.belongsTo(medicos, { foreignKey: 'Idm' });
 
