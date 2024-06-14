@@ -13,11 +13,7 @@ app.get("/", (req, res) => {
 });
 
 
-//levantar servidor
-const port = 3000;
-app.listen(port, () => {
-    console.log(`sitio escuchando en el puerto ${port}`);
-});
+
 
 const pacientesRouter = require("./routes/pacientes");
 app.use(pacientesRouter);
@@ -28,10 +24,20 @@ app.use(seguridadRouter);
 const medicosRouter = require("./routes/medicos");
 app.use(medicosRouter);
 
+const sucursalesRouter = require("./routes/sucursales");
+app.use(sucursalesRouter);
+
 /*faltan implementar estas rutas...........
 const provinciasRouter = require("./routes/provincias");
 app.use(provinciasRouter);*/
-module.exports = app; 
+
+
+//levantar servidor
+const port = 3000;
+app.listen(port, () => {
+    console.log(`sitio escuchando en el puerto ${port}`);
+});
+
 
 
 /*

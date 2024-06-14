@@ -49,7 +49,7 @@ router.get("/api/medicos", auth.authenticateJWT, async function (req, res, next)
 
 router.get("/api/medicos/:Nombre",auth.authenticateJWT, async function (req, res, next) {
   
-  let {count, rows} = await db.medicos.findAll({
+  let rows = await db.medicos.findAll({
     include: {
         model: db.especialidades,
         attributes: ["Nombre"], // Solo incluir el nombre de la especialidad
@@ -70,7 +70,7 @@ router.get("/api/medicos/:Nombre",auth.authenticateJWT, async function (req, res
       Apellido: medico.Apellido,
       Especialidad: medico.especialidade ? medico.especialidade.Nombre : "" // Obtener el nombre de la especialidad
     }));
-    return res.json({ Items: formattedRows, RegistrosTotal: count });
+    return res.json({ Items: formattedRows});
   } else {
     // Manejar el caso donde rows es undefined
     return res.json({ Items: [], RegistrosTotal: 0 });
@@ -86,6 +86,7 @@ router.post("/api/medicos/",auth.authenticateJWT, async (req, res) => {
     
   try {
     let data = await db.medicos.create({
+      Matricula: req.body.Matricula,
       NumDoc: req.body.NumDoc,
       Nombre: req.body.Nombre,
       Apellido: req.body.Apellido,
@@ -161,32 +162,37 @@ router.put("/api/medicos/:Matricula",auth.authenticateJWT, async (req, res) => {
   }
 });
 
-router.delete("/api/medicos/:Matricula",auth.authenticateJWT, async (req, res) => {
+router.delete("/api/medicos/:id", auth.authenticateJWT, async (req, res) => {
 
-    const { rol } = res.locals.user;
-    if (rol !== "admin") {
-        return res.status(403).json({ message: "usuario no autorizado!" });
-    }
+  const { rol } = res.locals.user;
+  if (rol !== "admin") {
+    return res.status(403).json({ message: "usuario no autorizado!" });
+  }
   // #swagger.tags = ['Articulos']
   // #swagger.summary = 'elimina un Articulo'
   // #swagger.parameters['id'] = { description: 'identificador del Articulo..' }
 
-  let bajaFisica = false;
+  let bajaFisica = true;
 
   if (bajaFisica) {
     // baja fisica
     let filasBorradas = await db.medicos.destroy({
-      where: { Matricula: req.params.Matricula },
+      where: { Matricula: req.params.id },
     });
-    if (filasBorradas == 1) res.sendStatus(200);
+    if (filasBorradas == 1) {
+      res.json({ status: "ok" });
+    }
     else res.sendStatus(404);
   } else {
+    res.sendStatus(404);
+    res.json({ message: "No se permite la baja lógica" });
     // baja lógica
+    /*
     try {
       let data = await db.sequelize.query(
-        "UPDATE articulos SET Activo = case when Activo = 1 then 0 else 1 end WHERE IdArticulo = :IdArticulo",
+        "UPDATE pacientes SET Activo = case when Activo = 1 then 0 else 1 end WHERE IdPaciente = :IdPaciente",
         {
-          replacements: { Matricula: +req.params.Matricula },
+          replacements: { IdPaciente: +req.params.id },
         }
       );
       res.sendStatus(200);
@@ -200,6 +206,9 @@ router.delete("/api/medicos/:Matricula",auth.authenticateJWT, async (req, res) =
         throw err;
       }
     }
+  }
+});
+*/
   }
 });
 

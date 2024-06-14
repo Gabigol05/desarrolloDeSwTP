@@ -264,6 +264,7 @@ const medicos = sequelize.define(
       }
     },
   }
+  ,{timestamps:false}
 )
 
 const especialidades = sequelize.define(
@@ -404,7 +405,6 @@ const sucursales = sequelize.define(
     },
   }
 )
-console.log("antes de servicios");
 const servicios = sequelize.define(
   "servicios",
   {
