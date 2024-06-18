@@ -309,7 +309,7 @@ const tratamientos = sequelize.define(
           msg: "Descripción es requerido",
         },
         len: {
-          args: [30, 150],
+          args: [10, 150],
           msg: "Descripcion debe ser tipo caracteres, entre 30 y 150 de longitud",
         },
       },

@@ -93,6 +93,7 @@ router.post("/api/medicos/",auth.authenticateJWT, async (req, res) => {
       Especialidad: req.body.Especialidad,
     });
     res.status(200).json(data.dataValues); // devolvemos el registro agregado!
+    res.json({ status: "ok" });
   } catch (err) {
     if (err instanceof ValidationError) {
       // si son errores de validación, los devolvemos
@@ -123,6 +124,7 @@ router.put("/api/medicos/:Matricula",auth.authenticateJWT, async (req, res) => {
         "Especialidad",
       ],
       where: { Matricula: req.params.Matricula},
+      
     });
     if (!item) {
       res.status(404).json({ message: "Medico no encontrado" });
@@ -148,7 +150,9 @@ router.put("/api/medicos/:Matricula",auth.authenticateJWT, async (req, res) => {
     //   },
     //   { where: { IdArticulo: req.params.id } }
     // );
+    res.json({ status: "ok" });
     res.sendStatus(204);
+    
   } catch (err) {
     if (err instanceof ValidationError) {
       // si son errores de validación, los devolvemos

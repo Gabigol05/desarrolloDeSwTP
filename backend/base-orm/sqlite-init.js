@@ -13,7 +13,7 @@ async function CrearBaseSiNoExiste() {
     if (res.contar > 0) existe = true;
     if (!existe) {
         await db.run(
-            "CREATE TABLE pacientes (IdPaciente INTEGER PRIMARY KEY AUTOINCREMENT, NumDoc INTEGER NOT NULL, Nombre TEXT NOT NULL, Apellido TEXT NOT NULL, Mail TEXT NOT NULL,FechaNac TEXT NOT NULL, Provincia INTEGER NOT NULL, Direcc TEXT NOT NULL, FOREIGN KEY (Provincia) REFERENCES provincias(IdProvincia));"
+            "CREATE TABLE pacientes (IdPaciente INTEGER PRIMARY KEY AUTOINCREMENT, NumDoc INTEGER NOT NULL, Nombre TEXT NOT NULL, Apellido TEXT NOT NULL, Mail TEXT NOT NULL,FechaNac TEXT NOT NULL, Provincia INTEGER NOT NULL, Direcc TEXT NOT NULL, FOREIGN KEY (Provincia) REFERENCES provincias(IdProvincia) ON DELETE SET NULL);"
         );
         console.log("tabla pacientes creada!");
         await db.run(`
@@ -45,7 +45,7 @@ async function CrearBaseSiNoExiste() {
         console.log("tabla provincias creada!");
         await db.run(`
         INSERT INTO provincias (IdProvincia, Nombre) VALUES (1, 'Córdoba'),(2, 'Santa Fe'),(3, 'Tucuman'), (4, 'San Juan'), (5, 'Buenos Aires'), 
-        (6, 'Salta'), (7, 'La Pampa'), (8, 'San Luis'), (9, 'Chaco'), (10, 'Misiones')
+        (6, 'Salta'), (7, 'La Pampa'), (8, 'San Luis'), (9, 'Chaco'), (10, 'Misiones')
         `, (err) => {
             if (err) {
                 console.error("Error al insertar datos en la tabla de provincias:", err.message);
@@ -55,57 +55,6 @@ async function CrearBaseSiNoExiste() {
         }
         );
     }
-    //tabla medicos
-    existe = false;
-    res = await db.get(
-        "SELECT count(*) as contar FROM sqlite_schema WHERE type = 'table' and name= 'medicos'",
-        []
-    );
-    if (res.contar > 0) existe = true;
-    if (!existe) {
-        await db.run(
-            "CREATE table medicos( Matricula INTEGER PRIMARY KEY AUTOINCREMENT, NumDoc INTEGER NOT NULL, Nombre TEXT NOT NULL, Apellido TEXT NOT NULL, Especialidad INTEGER NOT NULL, FOREIGN KEY (Especialidad) REFERENCES especialidades(IdEspecialidad));"
-        );
-        console.log("tabla medicos creada!");
-        await db.run(`
-        INSERT INTO medicos (NumDoc,Nombre,Apellido,Especialidad) VALUES (45589522, 'Tobias', 'Reineri', 1),(45529222, 'Gabriel', 'Cerutti', 2),(20389522, 'Martina', 'Barrios', 3),(45593521, 'Juana', 'Viale', 3), (45593523, 'Ignacio', 'Torres', 4), (45593524, 'Miguel', 'Alonso', 5), 
-        (45593525, 'Claudio', 'Mollea', 6), (45593526, 'Rosana', 'Fontanilla', 7),  (45593527, 'Delia', 'Cugno', 8), (45593528, 'Guillermo', 'Añelis', 9), (45593529, 'Gustavo', 'Rodriguez', 9),(45593508, 'Martin', 'Alvarez', 10)`,
-            (err) => {
-                if (err) {
-                    console.error("Error al insertar datos en la tabla de medicos:", err.message);
-                } else {
-                    console.log("Datos insertados en la tabla de medicos.");
-                }
-            }
-        );console.log("se insertaron medicos!");
-    }
-
-    // tabla usuarios
-existe = false;
-res = await db.get(
-    "SELECT count(*) as contar FROM sqlite_schema WHERE type = 'table' and name= 'usuarios'",
-    []
-);
-if (res.contar > 0) existe = true;
-if (!existe) {
-    await db.run(
-        "CREATE table usuarios( IdUsuario INTEGER PRIMARY KEY AUTOINCREMENT, Nombre text NOT NULL UNIQUE, Clave text NOT NULL, Rol text NOT NULL, Idp INTEGER NULL, Idm INTEGER NULL, FOREIGN KEY (Idm) REFERENCES medicos(Matricula), FOREIGN KEY (Idp) REFERENCES pacientes(IdPaciente));"
-    );
-    console.log("tabla usuarios creada!");
-    // Insertar datos en la tabla de usuarios
-    await db.run(`
-        INSERT INTO usuarios (Nombre, Clave, Rol, Idm, Idp) VALUES
-            ('juan@gmail.com', '123', 'paciente', NULL, 1),
-            ('recepcion@gmail.com', '123', 'admin', 1, NULL)
-    `, (err) => {
-        if (err) {
-            console.error("Error al insertar datos en la tabla de usuarios:", err.message);
-        } else {
-            console.log("Datos insertados en la tabla de usuarios.");
-        }
-    });
-    console.log("se insertaron usuarios!");
-}
 
     //tabla especialidades
     existe = false;
@@ -132,6 +81,60 @@ if (!existe) {
         );
     }
 
+    //tabla medicos
+    existe = false;
+    res = await db.get(
+        "SELECT count(*) as contar FROM sqlite_schema WHERE type = 'table' and name= 'medicos'",
+        []
+    );
+    if (res.contar > 0) existe = true;
+    if (!existe) {
+        await db.run(
+            "CREATE table medicos( Matricula INTEGER PRIMARY KEY AUTOINCREMENT, NumDoc INTEGER NOT NULL, Nombre TEXT NOT NULL, Apellido TEXT NOT NULL, Especialidad INTEGER NOT NULL, FOREIGN KEY (Especialidad) REFERENCES especialidades(IdEspecialidad));"
+        );
+        console.log("tabla medicos creada!");
+        await db.run(`
+        INSERT INTO medicos (NumDoc,Nombre,Apellido,Especialidad) VALUES (45589522, 'Tobias', 'Reineri', 1),(45529222, 'Gabriel', 'Cerutti', 2),(20389522, 'Martina', 'Barrios', 3), (45593521, 'Juana', 'Viale', 3), (45593523, 'Ignacio','Torres', 4), (45593524, 'Miguel', 'Alonso', 5), 
+        (45593525, 'Claudio', 'Mollea', 6), (45593526, 'Rosana', 'Fontanilla', 7),  (45593527, 'Delia', 'Cugno', 8), (45593528, 'Guillermo', 'Añelis', 9), (45593529, 'Gustavo','Rodriguez', 9),(45593508, 'Martin', 'Alvarez', 10)`,
+            (err) => {
+                if (err) {
+                    console.error("Error al insertar datos en la tabla de medicos:", err.message);
+                } else {
+                    console.log("Datos insertados en la tabla de medicos.");
+                }
+            }
+        );console.log("se insertaron medicos!");
+    }
+
+    // tabla usuarios
+existe = false;
+res = await db.get(
+    "SELECT count(*) as contar FROM sqlite_schema WHERE type = 'table' and name= 'usuarios'",
+    []
+);
+if (res.contar > 0) existe = true;
+if (!existe) {
+    await db.run(
+        "CREATE table usuarios( IdUsuario INTEGER PRIMARY KEY AUTOINCREMENT, Nombre text NOT NULL UNIQUE, Clave text NOT NULL, Rol text NOT NULL, Idp INTEGER NULL, Idm INTEGER NULL, FOREIGN KEY (Idm) REFERENCES medicos(Matricula) ON DELETE CASCADE, FOREIGN KEY (Idp) REFERENCES pacientes(IdPaciente) ON DELETE CASCADE);"
+    );
+    console.log("tabla usuarios creada!");
+    // Insertar datos en la tabla de usuarios
+    await db.run(`
+        INSERT INTO usuarios (Nombre, Clave, Rol, Idm, Idp) VALUES
+            ('juan@gmail.com', '123', 'paciente', NULL, 1),
+            ('recepcion@gmail.com', '123', 'admin', 1, NULL)
+    `, (err) => {
+        if (err) {
+            console.error("Error al insertar datos en la tabla de usuarios:", err.message);
+        } else {
+            console.log("Datos insertados en la tabla de usuarios.");
+        }
+    });
+    console.log("se insertaron usuarios!");
+}
+
+
+
     //tabla tratamientos
     existe = false;
     res = await db.get(
@@ -141,13 +144,13 @@ if (!existe) {
     if (res.contar > 0) existe = true;
     if (!existe) {
         await db.run(
-            "CREATE table tratamientos( IdTratamiento INTEGER PRIMARY KEY AUTOINCREMENT, Descripcion TEXT NOT NULL, Medico INTEGER NOT NULL, Paciente INTEGER NOT NULL , FOREIGN KEY (Medico) REFERENCES Medicos(Matricula), FOREIGN KEY (Paciente) REFERENCES pacientes(IdPaciente));"
+            "CREATE table tratamientos( IdTratamiento INTEGER PRIMARY KEY AUTOINCREMENT, Descripcion TEXT NOT NULL, Medico INTEGER NOT NULL, Paciente INTEGER NOT NULL , FOREIGN KEY (Medico) REFERENCES Medicos(Matricula) ON DELETE CASCADE, FOREIGN KEY (Paciente) REFERENCES pacientes(IdPaciente) ON DELETE CASCADE);"
         );
         console.log("tabla tratamientos creada!");
         await db.run(`
         INSERT INTO tratamientos (Descripcion,Medico,Paciente) VALUES ('Ibuprofeno 600 cada 8hs', 2, 1),('Paracetamol Grip uno por dia', 2, 2),('Amoxidal Duo', 3, 3),
-        ('Frenaler Cort cada12hs', 8, 4),('Atorvastatina una por dia después de cenar ', 9, 5),('Metformina una cada 8hs', 3, 6), ,('Ibuprofeno 600 cada 8hs', 8, 7),
-        ('Paracetamol Grip uno por dia', 6, 8),('Frenaler Cort cada12hs', 6, 9),('Metformina una cada 8hs', 2, 10)
+        ('Frenaler Cort cada12hs', 8, 4),('Atorvastatina una por dia después de cenar ', 9, 5),('Metformina una cada 8hs',3,6),('Ibuprofeno 600 cada 8hs', 8,7),
+        ('Paracetamol Grip uno por dia',6,8),('Frenaler Cort cada12hs',6,9),('Metformina una cada 8hs',2,10)
         `, (err) => {
             if (err) {
                 console.error("Error al insertar datos en la tabla de tratameintos:", err.message);
@@ -171,7 +174,7 @@ if (!existe) {
         );
         console.log("tabla obra sociales creada!");
         await db.run(`
-            INSERT INTO obraSocial (Nombre) VALUES ('ASPURC'),('APROSS'),('OSDE'), ('OSPI'), ('OSIC'), ('OSPM'), ('OSUT'), ('OSSACRA'), ('OSAM'), ('OSPACA')
+            INSERT INTO obraSocial (Nombre) VALUES ('ASPURC'), ('APROSS'), ('OSDE'), ('OSPI'), ('OSIC'), ('OSPM'), ('OSUT'), ('OSSACRA'), ('OSAM'), ('OSPACA')
             `, (err) => {
             if (err) {
                 console.error("Error al insertar datos en la tabla de obra social:", err.message);
@@ -195,9 +198,9 @@ if (!existe) {
         );
         console.log("tabla sucursales creada!");
         await db.run(`
-            INSERT INTO sucursales (IdSucursal, Nombre,Provincia,Direcc) VALUES (1, 'Clinica del Sol', 1, 'Obispo Salguero 453'),(2, 'Hospital Italiano', 2, 'Obispo Trejo 912'),(3, 'Sanatorio Allende', 4, 'Obispo Oro 465'), 
-            (4, 'Sanatorio Güemes', 5, 'Chile 1676'), (5, 'Hospital Universitario Austral', 6, 'Velez Sarfield'), (6, 'Clínica Bazterrica', 7, 'Juan Domingo Peron 6788'), (7, 'Sanatorio Otamendi y Miroli', 8, 'Juan B. Justo 953'), 
-            (8, 'Sanatorio de la Trinidad', 9, 'Pje España 1298'), (9, 'Hospital Británico de Buenos Aires', 10, 'Mariquita S. de Thompson 1236'), (10, 'Hospital de Clínicas José de San Martín', 10, 'Almirante Brown 1290')
+            INSERT INTO sucursales (IdSucursal, Nombre,Provincia,Direcc) VALUES (1, 'Clinica del Sol', 1, 'Obispo Salguero 453'),(2, 'Hospital Italiano', 2, 'Obispo Trejo 912'),(3, 'Sanatorio Allende', 4, 'Obispo Oro 465'), 
+            (4, 'Sanatorio Güemes', 5,'Chile 1676'), (5, 'Hospital Universitario Austral', 6,'Velez Sarfield'), (6, 'Clínica Bazterrica', 7,'Juan Domingo Peron 6788'), (7, 'Sanatorio Otamendi y Miroli', 8, 'Juan B. Justo 953'), 
+            (8, 'Sanatorio de la Trinidad', 9,'Pje España 1298'), (9, 'Hospital Británico de Buenos Aires', 10,'Mariquita S. de Thompson 1236'), (10, 'Hospital de Clínicas José de San Martín', 10,'Almirante Brown 1290')
             `, (err) => {
             if (err) {
                 console.error("Error al insertar datos en la tabla sucursales:", err.message);
