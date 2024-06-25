@@ -27,10 +27,17 @@ app.use(medicosRouter);
 const sucursalesRouter = require("./routes/sucursales");
 app.use(sucursalesRouter);
 
+
+
+const tratamientoRouter = require("./routes/tratamientos");
+app.use(tratamientoRouter);
+
 /*faltan implementar estas rutas...........
 const provinciasRouter = require("./routes/provincias");
 app.use(provinciasRouter);*/
 
+// const especialidadesRouter = require("./routes/especialidades");
+// app.use(especialidadesRouter);
 
 //levantar servidor
 const port = 3000;

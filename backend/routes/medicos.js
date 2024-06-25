@@ -4,8 +4,9 @@ const db = require("../base-orm/sequelize-init");
 const { Op, ValidationError } = require("sequelize");
 const auth = require("../seguridad/auth");
 
-router.get("/api/medicos", auth.authenticateJWT, async function (req, res, next) {
-
+//agregar auth.authenticateJWT,
+router.get("/api/medicos", async function (req, res, next) {
+//revisar 
   let where = {};
   if (req.query.Nombre != undefined && req.query.Nombre !== "") {
     where.Nombre = {
@@ -47,7 +48,9 @@ router.get("/api/medicos", auth.authenticateJWT, async function (req, res, next)
   return res.json({ Items: formattedRows, RegistrosTotal: count })
 });
 
-router.get("/api/medicos/:Nombre",auth.authenticateJWT, async function (req, res, next) {
+
+//agregar auth.authenticateJWT,
+router.get("/api/medicos/:Nombre", async function (req, res, next) {
   
   let rows = await db.medicos.findAll({
     include: {
@@ -76,13 +79,15 @@ router.get("/api/medicos/:Nombre",auth.authenticateJWT, async function (req, res
     return res.json({ Items: [], RegistrosTotal: 0 });
   }
 });
+//agregar auth.authenticateJWT,
+router.post("/api/medicos/", async (req, res) => {
 
-router.post("/api/medicos/",auth.authenticateJWT, async (req, res) => {
 
-    const { rol } = res.locals.user;
-      if (rol !== "admin") {
-        return res.status(403).json({ message: "usuario no autorizado!" });
-      }
+  //login
+    // const { rol } = res.locals.user;
+    //   if (rol !== "admin") {
+    //     return res.status(403).json({ message: "usuario no autorizado!" });
+    //   }
     
   try {
     let data = await db.medicos.create({
@@ -106,12 +111,16 @@ router.post("/api/medicos/",auth.authenticateJWT, async (req, res) => {
   }
 });
 
-router.put("/api/medicos/:Matricula",auth.authenticateJWT, async (req, res) => {
 
-    const { rol } = res.locals.user;
-      if (rol !== "admin") {
-        return res.status(403).json({ message: "usuario no autorizado!" });
-      }
+//agregar auth.authenticateJWT,
+router.put("/api/medicos/:Matricula", async (req, res) => {
+
+
+    //login
+    // const { rol } = res.locals.user;
+    //   if (rol !== "admin") {
+    //     return res.status(403).json({ message: "usuario no autorizado!" });
+    //   }
 
   try {
     let item = await db.medicos.findOne({
@@ -165,16 +174,16 @@ router.put("/api/medicos/:Matricula",auth.authenticateJWT, async (req, res) => {
   }
 });
 
-router.delete("/api/medicos/:id", auth.authenticateJWT, async (req, res) => {
 
-  const { rol } = res.locals.user;
-  if (rol !== "admin") {
-    return res.status(403).json({ message: "usuario no autorizado!" });
-  }
-  // #swagger.tags = ['Articulos']
-  // #swagger.summary = 'elimina un Articulo'
-  // #swagger.parameters['id'] = { description: 'identificador del Articulo..' }
+//agregar auth.authenticateJWT,
+router.delete("/api/medicos/:id",  async (req, res) => {
 
+
+  //login
+  // const { rol } = res.locals.user;
+  // if (rol !== "admin") {
+  //   return res.status(403).json({ message: "usuario no autorizado!" });
+  // }
   let bajaFisica = true;
 
   if (bajaFisica) {

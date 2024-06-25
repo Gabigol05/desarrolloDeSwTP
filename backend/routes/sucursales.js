@@ -4,7 +4,9 @@ const db = require("../base-orm/sequelize-init");
 const { Op, ValidationError } = require("sequelize");
 const auth = require("../seguridad/auth");
 
-router.get("/api/sucursales", auth.authenticateJWT, async function (req, res, next) {
+
+//agregar auth.authenticateJWT,
+router.get("/api/sucursales", async function (req, res, next) {
 
   let where = {};
   if (req.query.Nombre != undefined && req.query.Nombre !== "") {
@@ -47,40 +49,8 @@ router.get("/api/sucursales", auth.authenticateJWT, async function (req, res, ne
 });
 
 
-/*
-router.get("/api/medicos/:Nombre",auth.authenticateJWT, async function (req, res, next) {
-  
-  let {count, rows} = await db.medicos.findAll({
-    include: {
-        model: db.especialidades,
-        attributes: ["Nombre"], // Solo incluir el nombre de la especialidad
-      },
-    attributes: [
-        "Matricula",
-        "NumDoc",
-        "Nombre",
-        "Apellido",
-    ],
-    where: { Nombre: req.params.Nombre },
-  });
-  if (rows) {
-    const formattedRows = rows.map(medico => ({
-      Matricula: medico.Matricula,
-      NumDoc: medico.NumDoc,
-      Nombre: medico.Nombre,
-      Apellido: medico.Apellido,
-      Especialidad: medico.especialidade ? medico.especialidade.Nombre : "" // Obtener el nombre de la especialidad
-    }));
-    return res.json({ Items: formattedRows, RegistrosTotal: count });
-  } else {
-    // Manejar el caso donde rows es undefined
-    return res.json({ Items: [], RegistrosTotal: 0 });
-  }
-});
-
-*/
-
-router.get("/api/sucursales/:IdSucursal", auth.authenticateJWT, async function (req, res, next) {
+//agregar auth.authenticateJWT,
+router.get("/api/sucursales/:IdSucursal", async function (req, res, next) {
   console.log(req.params.IdSucursal)
   let item = await db.sucursales.findOne({
     include: {
@@ -111,13 +81,13 @@ router.get("/api/sucursales/:IdSucursal", auth.authenticateJWT, async function (
 });
 
 
-
-router.post("/api/sucursales/", auth.authenticateJWT, async (req, res) => {
+//agregar auth.authenticateJWT,
+router.post("/api/sucursales/", async (req, res) => {
   
-    const { rol } = res.locals.user;
-    if (rol !== "admin") {
-      return res.status(403).json({ message: "usuario no autorizado!" });
-    }
+    // const { rol } = res.locals.user;
+    // if (rol !== "admin") {
+    //   return res.status(403).json({ message: "usuario no autorizado!" });
+    // }
   
     try {
       let data = await db.sucursales.create({
@@ -139,13 +109,13 @@ router.post("/api/sucursales/", auth.authenticateJWT, async (req, res) => {
     }
   });
   
-
-router.put("/api/sucursales/:IdSucursal", auth.authenticateJWT, async (req, res) => {
-    
-      const { rol } = res.locals.user;
-      if (rol !== "admin") {
-        return res.status(403).json({ message: "usuario no autorizado!" });
-      }
+//agregar auth.authenticateJWT,
+router.put("/api/sucursales/:IdSucursal", async (req, res) => {
+      //login
+      // const { rol } = res.locals.user;
+      // if (rol !== "admin") {
+      //   return res.status(403).json({ message: "usuario no autorizado!" });
+      // }
     
       try {
         let item = await db.sucursales.findOne({
@@ -180,13 +150,13 @@ router.put("/api/sucursales/:IdSucursal", auth.authenticateJWT, async (req, res)
     });
 
 
-
-router.delete("/api/sucursales/:IdSucursal", auth.authenticateJWT, async (req, res) => {
+//agregar auth.authenticateJWT,
+router.delete("/api/sucursales/:IdSucursal", async (req, res) => {
       
-        const { rol } = res.locals.user;
-        if (rol !== "admin") {
-          return res.status(403).json({ message: "usuario no autorizado!" });
-        }
+        // const { rol } = res.locals.user;
+        // if (rol !== "admin") {
+        //   return res.status(403).json({ message: "usuario no autorizado!" });
+        // }
       
         let bajaFisica = true;
       
