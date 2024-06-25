@@ -40,7 +40,7 @@ app.use(provinciasRouter);*/
 // app.use(especialidadesRouter);
 
 //levantar servidor
-const port = 3000;
+const port = 4000;
 app.listen(port, () => {
     console.log(`sitio escuchando en el puerto ${port}`);
 });
