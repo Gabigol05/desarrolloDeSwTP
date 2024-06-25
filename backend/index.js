@@ -51,16 +51,4 @@ if (!module.parent) {   // si no es llamado por otro módulo, es decir, si es el
   }  
 */
 
-/*const pacientesmockRouter = require("./routes/pacientesmock");
-app.use(pacientesmockRouter);
-*/
-/*const articulosfamiliasRouter = require("./routes/articulosfamilias");
-app.use(articulosfamiliasRouter);
-
-const articulosRouter = require("./routes/articulos");
-app.use(articulosRouter);
-
-const seguridadRouter = require("./routes/seguridad");
-app.use(seguridadRouter);
-
 module.exports = app; // para testing*/

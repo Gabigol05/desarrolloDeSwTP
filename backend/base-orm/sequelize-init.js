@@ -330,7 +330,8 @@ const tratamientos = sequelize.define(
         key: 'IdPaciente'
       }
     },
-  },
+  }
+  ,{timestamps:false}
 )
 
 const obra_social = sequelize.define(
@@ -403,7 +404,7 @@ const sucursales = sequelize.define(
         },
       },
     },
-  }
+  },{timestamps:false}
 )
 const servicios = sequelize.define(
   "servicios",

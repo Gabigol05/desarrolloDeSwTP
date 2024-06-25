@@ -18,7 +18,7 @@ router.get("/api/medicos", auth.authenticateJWT, async function (req, res, next)
     where.Activo = req.query.Activo === "true";
   }
   const Pagina = req.query.Pagina ?? 1;
-  const TamañoPagina = 10;
+  const TamañoPagina = 15;
   const { count, rows } = await db.medicos.findAndCountAll({
     include: {
         model: db.especialidades,
@@ -93,7 +93,6 @@ router.post("/api/medicos/",auth.authenticateJWT, async (req, res) => {
       Especialidad: req.body.Especialidad,
     });
     res.status(200).json(data.dataValues); // devolvemos el registro agregado!
-    res.json({ status: "ok" });
   } catch (err) {
     if (err instanceof ValidationError) {
       // si son errores de validación, los devolvemos
@@ -150,8 +149,8 @@ router.put("/api/medicos/:Matricula",auth.authenticateJWT, async (req, res) => {
     //   },
     //   { where: { IdArticulo: req.params.id } }
     // );
-    res.json({ status: "ok" });
-    res.sendStatus(204);
+    
+    res.sendStatus(204).json(item);
     
   } catch (err) {
     if (err instanceof ValidationError) {

@@ -105,7 +105,7 @@ router.get("/api/pacientes/:id", auth.authenticateJWT, async function (req, res,
     return res.status(403).json({ message: "usuario no autorizado!" });
   }
 
-  let items = await db.pacientes.findOne({
+  let item = await db.pacientes.findOne({
 
     include: {
       model: db.provincias,
@@ -122,7 +122,22 @@ router.get("/api/pacientes/:id", auth.authenticateJWT, async function (req, res,
     ],
     where: { IdPaciente: req.params.id },
   });
-  res.json(items);
+  if (item) {
+    //necesito que me devuelva el nombre de la provincia
+    const formattedRows = {
+      IdPaciente: item.IdPaciente,
+      NumDoc: item.NumDoc,
+      Nombre: item.Nombre,
+      Apellido: item.Apellido,
+      Provincia: item.provincia ? item.provincia.Nombre : "", // Obtener el nombre de la especialidad
+      Mail: item.Mail,
+      FechaNac: item.FechaNac,
+      Direcc: item.Direcc,
+    };
+    return res.json(formattedRows);
+  } else {
+    return res.status(404).json({ message: "Sucursal no encontrada" });
+  }
 });
 
 router.post("/api/pacientes/", auth.authenticateJWT, async (req, res) => {
@@ -204,7 +219,7 @@ router.put("/api/pacientes/:id", auth.authenticateJWT, async (req, res) => {
     //   },
     //   { where: { IdArticulo: req.params.id } }
     // );
-    res.sendStatus(204);
+    res.sendStatus(204).json(item);
   } catch (err) {
     if (err instanceof ValidationError) {
       // si son errores de validación, los devolvemos
