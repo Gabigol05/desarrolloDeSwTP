@@ -1,6 +1,5 @@
-
 import React, { useState, useEffect } from 'react';
-import servicios from '../services/sucursales.service';
+import servicios from '../../services/sucursales.service';
 import { useNavigate } from 'react-router-dom';
 
 function SucursalesListado() {
@@ -8,13 +7,13 @@ function SucursalesListado() {
     const [sucursalesListado, setSucursalesListado] = useState([]);
 
     useEffect(() => {
-        servicios.Buscar().then(data => setSucursalesListado(data.Items));
+        servicios.obtenerSucursales().then(sucursal => setSucursalesListado(sucursal.Items));
     }, []);
 
 
     return (
         <div>
-            <h5>SUCURSALES</h5>
+            <h5>Listado de Sucursales</h5>
             <table className="table table-striped">
                 <thead>
                     <tr>

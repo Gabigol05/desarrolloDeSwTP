@@ -27,4 +27,4 @@ async function Grabar(paciente){
     }
 }
 
-export {Buscar, Grabar}
+export default {Buscar, Grabar}

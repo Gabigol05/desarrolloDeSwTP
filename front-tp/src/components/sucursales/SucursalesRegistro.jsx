@@ -1,20 +1,20 @@
 
 import React from 'react';
 import { useForm } from 'react-hook-form';
-import servicios from '../services/sucursales.service';
+import servicios from '../../services/sucursales.service.js';
 import { useNavigate } from 'react-router-dom';
 
-export default function Registro() {
-    const { register, handleSubmit, formState: { errors, touchedFields, isValid }, reset } = useForm();
+export default function SucursalesRegistro() {
+    const { register, handleSubmit, formState: { errors, touchedFields}, reset } = useForm();
     const navigate = useNavigate();
-    const onSubmit = async (data) => {
+    const onSubmit = async (sucursal) => {
         try {
-            const res = await servicios.crearSucursal(data);
+            const res = await servicios.crearSucursal(sucursal);
             console.log(res)
             if (res.status === 200) {
                 alert('Registro exitoso');
                 reset();
-                navigate('/sucursalesListado');
+                navigate('/sucursaleslistado');
             } else {
                 alert('Error al registrar: ' + res.statusText);
             }
@@ -127,4 +127,4 @@ export default function Registro() {
     );
 }
 
-export { Registro };
+export { SucursalesRegistro };

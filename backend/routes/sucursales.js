@@ -4,9 +4,26 @@ const db = require("../base-orm/sequelize-init");
 const { Op, ValidationError } = require("sequelize");
 const auth = require("../seguridad/auth");
 
+router.get("/api/sucursales", async (req, res) => {
+  try { 
+    const { count, rows } = await db.sucursales.findAndCountAll({
+      attributes: [
+        "IdSucursal",
+        "Nombre",
+        "Provincia",
+        "Direccion"
+      ],
+      order: [["Nombre", "ASC"]],
+    });
+  
+    return res.json({ Items: rows, RegistrosTotal: count });  } catch (error) {
+  res.status(500).json({ error: 'Error al obtener las sucursales' });
+}
+});
+
 
 //agregar auth.authenticateJWT,
-router.get("/api/sucursales", async function (req, res, next) {
+/*router.get("/api/sucursales", async function (req, res, next) {
 
   let where = {};
   if (req.query.Nombre != undefined && req.query.Nombre !== "") {
@@ -46,7 +63,7 @@ router.get("/api/sucursales", async function (req, res, next) {
   }));
 
   return res.json({ Items: formattedRows, RegistrosTotal: count })
-});
+});*/
 
 
 //agregar auth.authenticateJWT,

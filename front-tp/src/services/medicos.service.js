@@ -2,7 +2,7 @@ import axios from 'axios';
 const apiUrl = 'http://localhost:4000/api/medicos';
 
 const obtenerMedicos = async () => {
-    const response = await axios.get(`${apiUrl}/obtenerMedicos`);
+    const response = await axios.get(URL);
     return response.data;
 };
 
