@@ -14,6 +14,12 @@ const Menu = () => {
         <NavLink to="/medicos/medicosconsulta" style={{ color: 'white', textDecoration: 'none' }}>
           Nuestros Medicos
         </NavLink>
+        <NavLink to="/sucursales/sucursales" style={{ color: 'white', textDecoration: 'none' }}>
+          Sucursales
+        </NavLink>        
+        <NavLink to="/pacientes/pacientes" style={{ color: 'white', textDecoration: 'none' }}>
+          Pacientes
+        </NavLink>
       </nav>
     </div>
   );

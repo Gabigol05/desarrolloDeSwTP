@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
-import backend from '../../services/medicosServices.js';
+import backend from '../../services/medicos.service.js';
 
 export default function MedicosRegistro() {
     const [action, setAction] = useState('R');

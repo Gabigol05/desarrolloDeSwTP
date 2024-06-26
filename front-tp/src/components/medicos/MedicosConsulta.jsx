@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import backend from '../../services/medicosServices.js';
+import backend from '../../services/medicos.service.js';
 import { Link, useNavigate } from 'react-router-dom';
 
 export default function MedicosConsulta() {
