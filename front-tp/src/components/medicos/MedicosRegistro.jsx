@@ -19,9 +19,6 @@ export default function MedicosRegistro() {
     ];
     const navigate = useNavigate();
     const onSubmit = async (data) => {
-
-
-
         try {
             const res = await servicios.Grabar(data);
             if (res.status === 200) {
@@ -38,26 +35,25 @@ export default function MedicosRegistro() {
 
     return (
         <div className='container_app'>
-            <div style={{ textAlign: 'center', marginRight: '20px', marginTop: '20px', fontSize: '24px' }}>
-                <h1>Registro de Medicos</h1>
+            <div style={{ textAlign: 'left', marginRight: '20px', marginTop: '20px', fontSize: '24px', color: 'white' }}>
+                Registro de Medicos
             </div>
             <form onSubmit={handleSubmit(onSubmit)}>
-                
-                
+
                 <div className="form-group">
-                    <label htmlFor="Matricula">Matricula N°:</label>
+                    <label htmlFor="Matricula" style={{ color: 'white' }}> Matricula Nº :</label>
                     <input type="number" className="form-control" id="Matricula" {...register("Matricula", {
                         required: 'Matricula es requerido',
                         maxLength: {
                             value: 30,
-                            message: 'La longitud máxima es de 30 numeros'
+                            message: 'La longitud máxima es de 30 números'
                         },
                     })} />
-                    {errors.Matricula && <span className='error'>{errors.Matricula.message}</span>}
+                    {errors.Matricula && <span className='error' style={{ color: 'white' }}>{errors.Matricula.message}</span>}
                 </div>
 
                 <div className="form-group">
-                    <label htmlFor="NumDoc">Numero de Documento:</label>
+                    <label htmlFor="NumDoc" style={{ color: 'white' }}> Numero de documento :</label>
                     <input
                         type="text"
                         className="form-control"
@@ -70,22 +66,55 @@ export default function MedicosRegistro() {
                             }
                         })}
                     />
-                    {errors.NumDoc && <span className='error'>{errors.NumDoc.message}</span>}
-                </div>
-                <div className="form-group">
-                    <label htmlFor="Nombre"> Nombre :</label>
-                    <input type="text" className="form-control" id="Nombre" {...register("Nombre", { required: 'Este campo es requerido', maxLength: { value: 30, message: 'La longitud máxima es de 30 caracteres' }, minLength: { value: 2, message: 'La longitud minima es de 2 caracteres' } })} />
-                    {errors.Nombre && <span className='error'>{errors.Nombre.message}</span>}
+                    {errors.NumDoc && <span className='error' style={{ color: 'white' }}>{errors.NumDoc.message}</span>}
                 </div>
 
                 <div className="form-group">
-                    <label htmlFor="Apellido"> Apellido :</label>
-                    <input type="text" className="form-control" id="Apellido" {...register("Apellido", { required: 'Este campo es requerido', maxLength: { value: 30, message: 'La longitud máxima es de 30 caracteres' }, minLength: { value: 2, message: 'La longitud minima es de 2 caracteres' } })} />
-                    {errors.Apellido && <span className='error'>{errors.Apellido.message}</span>}
+                    <label htmlFor="Nombre" style={{ color: 'white' }}> Nombre :</label>
+                    <input
+                        type="text"
+                        className="form-control"
+                        id="Nombre"
+                        {...register("Nombre", {
+                            required: 'Este campo es requerido',
+                            validate: value => {
+                                if (value.length < 2 || value.length > 30) {
+                                    return 'La longitud debe ser de 2 a 30 caracteres';
+                                }
+                                if (!/^[A-Za-z ]+$/.test(value)) {
+                                    return 'Únicamente se permiten caracteres';
+                                }
+                                return true;
+                            }
+                        })}
+                    />
+                    {errors.Nombre && <span className='error' style={{ color: 'white' }}>{errors.Nombre.message}</span>}
                 </div>
 
                 <div className="form-group">
-                    <label htmlFor="Especialidad">Especialidad:</label>
+                    <label htmlFor="Apellido" style={{ color: 'white' }}> Apellido :</label>
+                    <input
+                        type="text"
+                        className="form-control"
+                        id="Apellido"
+                        {...register("Apellido", {
+                            required: 'Este campo es requerido',
+                            validate: value => {
+                                if (value.length < 2 || value.length > 30) {
+                                    return 'La longitud debe ser de 2 a 30 caracteres';
+                                }
+                                if (!/^[A-Za-z ]+$/.test(value)) {
+                                    return 'Únicamente se permiten caracteres';
+                                }
+                                return true;
+                            }
+                        })}
+                    />
+                    {errors.Apellido && <span className='error' style={{ color: 'white' }}>{errors.Apellido.message}</span>}
+                </div>
+
+                <div className="form-group">
+                    <label htmlFor="Especialidad" style={{ color: 'white' }}> Especialidad :</label>
                     <select className="form-control" id="Especialidad" {...register("Especialidad", { required: 'Este campo es requerido' })}>
                         {especialidades.map(Especialidad => (
                             <option key={Especialidad.IdEspecialidad} value={Especialidad.IdEspecialidad}>
@@ -93,7 +122,7 @@ export default function MedicosRegistro() {
                             </option>
                         ))}
                     </select>
-                    {errors.Especialidad && <span className='error'>{errors.Especialidad.message}</span>}
+                    {errors.Especialidad && <span className='error' style={{ color: 'white' }}>{errors.Especialidad.message}</span>}
                 </div>
 
                 <div className="form-group text-center mt-3">
@@ -105,4 +134,4 @@ export default function MedicosRegistro() {
     );
 }
 
-export { MedicosRegistro};
+export { MedicosRegistro };

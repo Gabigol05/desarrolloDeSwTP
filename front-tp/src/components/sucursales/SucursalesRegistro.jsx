@@ -38,38 +38,35 @@ export default function SucursalesRegistro() {
 
     return (
         <div className='container_app'>
-            <div style={{ textAlign: 'left', marginRight: '20px', marginTop: '20px', fontSize: '24px' }}>
-                Registro de Pacientes
+            <div style={{ textAlign: 'left', marginRight: '20px', marginTop: '20px', fontSize: '24px', color: 'white' }}>
+                Registro de Sucursales
             </div>
             <form onSubmit={handleSubmit(onSubmit)}>
-                
+
 
                 <div className="form-group">
-                    <label htmlFor="Nombre"> Nombre :</label>
-                    <input type="text" className="form-control" id="Nombre" {...register("Nombre", { required: 'Este campo es requerido', maxLength: { value: 30, message: 'La longitud máxima es de 30 caracteres' }, minLength: { value: 10, message: 'La longitud minima es de 2 caracteres' } })} />
-                    {errors.Nombre && <span className='error'>{errors.Nombre.message}</span>}
-                </div>
-
-{/* 
-                <div className="form-group">
-                    <label htmlFor="Provincia">Provincia:</label>
+                    <label htmlFor="Nombre" style={{ color: 'white' }}> Nombre :</label>
                     <input
                         type="text"
                         className="form-control"
-                        id="Provincia"
-                        {...register("Provincia", {
+                        id="Nombre"
+                        {...register("Nombre", {
                             required: 'Este campo es requerido',
-                            pattern: {
-                                value: /^\d+$/,
-                                message: 'Solo se permiten números'
+                            validate: value => {
+                                if (value.length < 10 || value.length > 30) {
+                                    return 'La longitud debe ser de 10 a 30 caracteres';
+                                }
+                                if (!/^[A-Za-z ]+$/.test(value)) {
+                                    return 'Únicamente se permiten caracteres';
+                                }
+                                return true;
                             }
                         })}
                     />
-                    {errors.Provincia && <span className='error'>{errors.Provincia.message}</span>}
-                </div> */}
-
+                    {errors.Nombre && <span style={{ color: 'white' }} className='error'>{errors.Nombre.message}</span>}
+                </div>
                 <div className="form-group">
-                    <label htmlFor="Provincia">Provincia:</label>
+                    <label htmlFor="Provincia" style={{ color: 'white' }}> Provincia :</label>
                     <select className="form-control" id="Provincia" {...register("Provincia", { required: 'Este campo es requerido' })}>
                         {provincias.map(Provincia => (
                             <option key={Provincia.IdProvincia} value={Provincia.IdProvincia}>
@@ -77,14 +74,14 @@ export default function SucursalesRegistro() {
                             </option>
                         ))}
                     </select>
-                    {errors.Provincia && <span className='error'>{errors.Provincia.message}</span>}
+                    {errors.Provincia && <span style={{ color: 'white' }} className='error'>{errors.Provincia.message}</span>}
                 </div>
 
 
                 <div className="form-group">
-                    <label htmlFor="Direcc"> Direccion :</label>
+                    <label htmlFor="Direcc" style={{ color: 'white' }}> Direccion :</label>
                     <input type="text" className="form-control" id="Direcc" {...register("Direcc", { required: 'Este campo es requerido', maxLength: { value: 50, message: 'La longitud máxima es de 50 caracteres' }, minLength: { value: 10, message: 'La longitud minima es de 10 caracteres' } })} />
-                    {errors.Direcc && <span className='error'>{errors.Direcc.message}</span>}
+                    {errors.Direcc && <span style={{ color: 'white' }} className='error'>{errors.Direcc.message}</span>}
                 </div>
 
                 <div className="form-group text-center mt-3">

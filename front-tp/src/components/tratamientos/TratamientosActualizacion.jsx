@@ -53,7 +53,6 @@ export default function TratamientosActualizacion() {
                 <h5>Actualizacion de Tratamiento</h5>
                 {errorMessage && <div style={{ color: 'red', marginBottom: '10px' }}>{errorMessage}</div>}
 
-                ///////////////////////////////////////////////////////////////////////////
 
                 <div className="form-group">
                     <label htmlFor="Descripcion"> Descripcion:</label>

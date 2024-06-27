@@ -67,7 +67,7 @@ export default function TratamientosListado() {
 
     return (
         <div className="container mt-5">
-            <h5 className="consultaDatos text-center mb-2 display-4">Consulta de Tratamientos</h5>
+            <h4 className="consultaDatos text-center mb-2 display-4">Consulta de Tratamientos</h4>
             <div className='mb-4 mx-1'>
                 <Link className='btn btn-success' to='/tratamientosRegistro'>Registrar tratamiento</Link>
             </div>
