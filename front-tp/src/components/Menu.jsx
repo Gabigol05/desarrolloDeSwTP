@@ -40,7 +40,7 @@ function Menu() {
             </li>
             <li className="nav-item">
               <NavLink className="nav-link" to="/pacientesListado">
-                PacientesListado
+                Listado de Pacientes
               </NavLink>
             </li>
             <li className="nav-item">
@@ -66,6 +66,11 @@ function Menu() {
            <li className="nav-item">
               <NavLink className="nav-link" to="/tratamientos">
                 Tratamientos
+              </NavLink>
+            </li>
+            <li className="nav-item">
+              <NavLink className="nav-link" to="/aboutus">
+                Sobre Nosotros
               </NavLink>
             </li> 
           </ul>

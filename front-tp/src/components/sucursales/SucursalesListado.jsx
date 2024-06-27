@@ -68,7 +68,7 @@ export default function SucursalesListado() {
         <div className="container mt-5">
             <h4 className="text-center mb-4">Consulta de Datos</h4>
             <div className='mb-4 mx-1'>
-                <Link className='btn btn-primary' to='/registrarSucursal'>Registrar sucursal</Link>
+                <Link className='btn btn-primary' to='/sucursalesRegistro'>Registrar sucursal</Link>
             </div>
             <div className="mb-4">
                 <input type="text" 
@@ -113,7 +113,7 @@ export default function SucursalesListado() {
                                         ></i>
                                         Eliminar</button>
                                         <button
-                                            onClick={() => navigate(`/actualizarSucursal/${item.IdSucursal}`)}
+                                            onClick={() => navigate(`/sucursalesActualizacion/${item.IdSucursal}`)}
                                             className="btn btn-success"
                                             style={{
                                                 backgroundColor: "#006400",

@@ -1,39 +1,37 @@
 import React, { useState, useEffect } from 'react';
 import servicios from '../../services/obraSocial.service';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 function ObraSocialListado() {
+    const [obraSocialListado, setObraSocialListado] = useState([]);
     const navigate = useNavigate();
     const tituloPagina = 'Obras Sociales con las que trabajamos';
-    const [obraSocialListado, setObraSocialListado] = useState([]);
 
     useEffect(() => {
         servicios.BuscarObraSocial().then(data => setObraSocialListado(data.Items));
     }, []);
 
-
     return (
         <div className="container mt-5">
             <h4 className="text-center mb-4">{tituloPagina}</h4>
-    
+
             <div className="table-responsive">
                 <table className="table table-striped table-hover">
-                    <thead className="table-dark">                        
+                    <thead className="table-dark">
                         <tr>
                             <th scope="col">IdObraSocial</th>
                             <th scope="col">Nombre</th>
                         </tr>
                     </thead>
                     <tbody>
-                        {
-                        rows && rows.map((item) => {
+                        {obraSocialListado && obraSocialListado.map((item) => {
                             return (
                                 <tr key={item.IdObraSocial}>
+                                    <td>{item.IdObraSocial}</td>
                                     <td>{item.Nombre}</td>
                                 </tr>
                             )
-                        })
-                        }
+                        })}
                     </tbody>
                 </table>
             </div>

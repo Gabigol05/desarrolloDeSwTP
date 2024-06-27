@@ -4,41 +4,28 @@ const db = require("../base-orm/sequelize-init");
 const { Op, ValidationError } = require("sequelize");
 const auth = require("../seguridad/auth");
 
-router.get("/api/sucursales", async (req, res) => {
-  try { 
-    const { count, rows } = await db.sucursales.findAndCountAll({
-      attributes: [
-        "IdSucursal",
-        "Nombre",
-        "Provincia",
-        "Direccion"
-      ],
-      order: [["Nombre", "ASC"]],
-    });
+// router.get("/api/sucursales", async (req, res) => {
+//   try { 
+//     const { count, rows } = await db.sucursales.findAndCountAll({
+//       attributes: [
+//         "IdSucursal",
+//         "Nombre",
+//         "Provincia",
+//         "Direccion"
+//       ],
+//       order: [["Nombre", "ASC"]],
+//     });
   
-    return res.json({ Items: rows, RegistrosTotal: count });  } catch (error) {
-  res.status(500).json({ error: 'Error al obtener las sucursales' });
-}
-});
+//     return res.json({ Items: rows, RegistrosTotal: count });  } catch (error) {
+//   res.status(500).json({ error: 'Error al obtener las sucursales' });
+// }
+// });
 
 
 //agregar auth.authenticateJWT,
-/*router.get("/api/sucursales", async function (req, res, next) {
+router.get("/api/sucursales", async function (req, res, next) {
 
-  let where = {};
-  if (req.query.Nombre != undefined && req.query.Nombre !== "") {
-    where.Nombre = {
-      [Op.like]: "%" + req.query.Nombre + "%",
-    };
-  }
-  //revisar
-  if (req.query.Activo != undefined && req.query.Activo !== "") {
-    // true o false en el modelo, en base de datos es 1 o 0
-    // convertir el string a booleano
-    where.Activo = req.query.Activo === "true";
-  }
-  const Pagina = req.query.Pagina ?? 1;
-  const TamañoPagina = 10;
+  
   const { count, rows } = await db.sucursales.findAndCountAll({
     include: {
         model: db.provincias,
@@ -49,10 +36,7 @@ router.get("/api/sucursales", async (req, res) => {
       "Nombre",
       "Direcc",
     ],
-    order: [["Nombre", "ASC"]],
-    where,
-    offset: (Pagina - 1) * TamañoPagina,
-    limit: TamañoPagina,
+    order: [["IdSucursal", "ASC"]],
   });
 
   const formattedRows = rows.map(sucursal => ({
@@ -63,7 +47,7 @@ router.get("/api/sucursales", async (req, res) => {
   }));
 
   return res.json({ Items: formattedRows, RegistrosTotal: count })
-});*/
+});
 
 
 //agregar auth.authenticateJWT,
@@ -152,7 +136,7 @@ router.put("/api/sucursales/:IdSucursal", async (req, res) => {
         item.Direcc = req.body.Direcc;
         item.Provincia = req.body.Provincia;
         await item.save();
-        res.sendStatus(204).json(item);
+        res.sendStatus(204)//.json(item);
       } catch (err) {
         if (err instanceof ValidationError) {
           // si son errores de validación, los devolvemos

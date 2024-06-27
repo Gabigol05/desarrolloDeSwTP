@@ -10,7 +10,7 @@ router.get("/api/obraSocial", async (req, res) => {
           "IdObraSocial",
           "Nombre",
         ],
-        order: [["Nombre", "ASC"]],
+        order: [["IdObraSocial", "ASC"]],
       });
     
       return res.json({ Items: rows, RegistrosTotal: count });  } catch (error) {
