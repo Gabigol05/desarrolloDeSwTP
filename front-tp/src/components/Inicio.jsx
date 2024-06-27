@@ -6,9 +6,8 @@ import '../styles/Inicio.css';
 function Inicio() {
   return (
     <div className="inicio-container container mt-5">
-      <h1 className='m-3 display-1'>Clínicas Desarrollo Avanzado</h1>
+      <h1 style={{textAlign: 'center'}} className='m-3 display-1'>Clínicas Desarrollo Avanzado</h1>
       <div className="text-center">
-        <h3 className='h3 subtitulito' >Bienvenido a la atención médica del futuro</h3>
       </div>
       <div className="row">
         <div className="col-md-6">
@@ -27,6 +26,7 @@ function Inicio() {
           </Link>
         </div>
       </div>
+      <h3 style={{textAlign: 'center'}} className='h3 m-5 subtitulito' >Bienvenido a la atención médica del futuro</h3>
     </div>
   );
 }

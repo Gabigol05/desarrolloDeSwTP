@@ -54,7 +54,9 @@ export default function MedicosActualizacion() {
         }}>
             {
 
-                <form onSubmit={handleSubmit(onSubmit)} style={{
+                <form onSubmit={handleSubmit(onSubmit)} 
+                className="mb-3 "
+                style={{
                     width: "22rem",
                     maxHeight: "90vh", // Ajusta esto según sea necesario
                     overflowY: "auto", // Permite desplazamiento vertical si el contenido excede la altura del formulario
@@ -63,7 +65,7 @@ export default function MedicosActualizacion() {
                     borderRadius: "15px",
                     boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1), 0 6px 20px rgba(0, 0, 0, 0.1)"
                 }}>
-                    <h4 className="--bs-primary-text-emphasis">Actualización de Médico</h4>
+                    <h5 className="m-2 mb-3" style={{textAlign: 'center' }}>Actualización de Médico</h5>
                     {errorMessage && <div style={{ color: 'red', marginBottom: '10px' }}>{errorMessage}</div>}
 
                     {/* <div className="form-outline mb-4">
@@ -76,7 +78,7 @@ export default function MedicosActualizacion() {
                         <input type='number' id="NumDoc" className="form-control" {...register("NumDoc")} />
                     </div> */}
 
-                    <div className="form-outline mb-4">
+                    <div data-mdb-input-init className="form-outline mb-4">
                         <label className="form-label" htmlFor="Nombre">Nombre</label>
                         <textarea id="Nombre" className="form-control" {...register("Nombre", { required: 'Este campo es requerido' })}></textarea>
                         {errors.Nombre && <span className='text-danger'>{errors.Nombre.message}</span>}

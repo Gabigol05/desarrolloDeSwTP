@@ -35,8 +35,16 @@ const obtenerPorId = async (id) => {
 
 
 const actualizarTratamiento  = async (id, tratamiento) => {
-    const response = await axios.put(`${URL}/${id}`, tratamiento);
-    return response.data;
+    try {
+        const response = await axios.put(`${URL}/${id}`, tratamiento);
+        return response.data;
+    } catch (error) {
+        console.error(error);
+        console.log(error);
+        return error;
+    }
+    // const response = await axios.put(`${URL}/${id}`, tratamiento);
+    // return response.data;
 };
 
 const eliminarTratamiento = async (id) => {

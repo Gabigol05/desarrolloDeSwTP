@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
 import { Link,useNavigate, useParams } from "react-router-dom"
-import  backend  from "../../services/pacientes.service.js"
+import  backend  from "../../services/tratamientos.service.js"
 
 export default function TratamientosActualizacion() {
     const {register, handleSubmit, formState: { errors }, reset, setValue} = useForm()
@@ -28,6 +28,7 @@ export default function TratamientosActualizacion() {
         navigate("/tratamientos")}
         catch (error){
             console.error(error)
+            console.log(error)
             setErrorMessage("Se insertaron valores incorrectos")
         }
   }
@@ -50,18 +51,18 @@ export default function TratamientosActualizacion() {
         borderRadius: "15px", 
         boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1), 0 6px 20px rgba(0, 0, 0, 0.1)" 
             }}>
-                <h5>Actualizacion de Tratamiento</h5>
+                <h5 className="m-2 mb-3">Actualizacion de Tratamiento</h5>
                 {errorMessage && <div style={{ color: 'red', marginBottom: '10px' }}>{errorMessage}</div>}
 
 
-                <div className="form-group">
+                <div data-mdb-input-init className="form-outline mb-4">
                     <label htmlFor="Descripcion"> Descripcion:</label>
                     <input type="text" className="form-control" id="Descripcion" {...register("Descripcion", { required: 'Este campo es requerido', maxLength: { value: 150, message: 'La longitud máxima es de 150 caracteres' }, minLength: { value: 10, message: 'La longitud minima es de 10 caracteres' } })} />
                     {errors.Descripcion && <span className='error'>{errors.Descripcion.message}</span>}
                 </div>
 
 
-                <div className="form-group">
+                <div data-mdb-input-init className="form-outline mb-4">
                     <label htmlFor="Paciente">Id Paciente:</label>
                     <input
                         type="number"
@@ -78,7 +79,7 @@ export default function TratamientosActualizacion() {
                     {errors.Paciente && <span className='error'>{errors.Paciente.message}</span>}
                 </div>
 
-                <div className="form-group">
+                <div data-mdb-input-init className="form-outline mb-4">
                     <label htmlFor="Medico">Matricula Medico:</label>
                     <input
                         type="number"
@@ -101,7 +102,7 @@ export default function TratamientosActualizacion() {
                     <button type="reset" className="btn btn-secondary mx-1">Limpiar</button>
                 </div>
                 <div className="form-group text-center mt-3">
-                    <Link to='/pacientesListado' className='btn btn-primary'>Volver</Link>
+                    <Link to='/tratamientos' className='btn btn-primary'>Volver</Link>
                 </div>
             </form>
         

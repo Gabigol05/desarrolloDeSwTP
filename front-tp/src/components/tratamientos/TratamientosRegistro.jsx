@@ -16,10 +16,10 @@ export default function TratamientosRegistro() {
                 reset();
                 navigate('/tratamientos');
             } else {
-                alert('Error al registrar: ' + res.statusText);
+                alert('Error al registrar: medico o paciente no existe '); //+ res.error);
             }
         } catch (error) {
-            alert('Error al registrar: ' + error.message);
+            alert('Error al registrar: ' + error);
         }
     }
 
