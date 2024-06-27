@@ -136,7 +136,7 @@ export default function PacientesListado() {
                     </tbody>
                 </table>
             </div>
-            <div className="text-center mt-3 d-grid gap-2">
+            <div className="text-center mt-3 d-grid gap-2" style={{ paddingBottom: '30px' }}>
                 <Link to='/inicio' className='btn btn-primary mx-1 mb-4'>Volver al inicio</Link>
             </div>
         </div>

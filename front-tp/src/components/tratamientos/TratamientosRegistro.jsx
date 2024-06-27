@@ -25,20 +25,20 @@ export default function TratamientosRegistro() {
 
     return (
         <div className='container_app'>
-            <div style={{ textAlign: 'left', marginRight: '20px', marginTop: '20px', fontSize: '24px', color: 'white' }}>
+            <div className='text-center mb-2 display-5' style={{ textAlign: 'left', marginRight: '20px', marginTop: '20px',color: 'white' }}>
                 Registro de Tratamientos
             </div>
             <form onSubmit={handleSubmit(onSubmit)}>
                 
 
-            <div className="form-group">
+            <div className="form-group mb-3 m-4">
                 <label htmlFor="Descripcion" style={{ color: 'white' }}> Descripcion :</label>
                     <input type="text" className="form-control" id="Descripcion" {...register("Descripcion", { required: 'Este campo es requerido', maxLength: { value: 150, message: 'La longitud máxima es de 150 caracteres' }, minLength: { value: 10, message: 'La longitud minima es de 10 caracteres' } })} />
                     {errors.Descripcion && <span style={{ color: 'white' }} className='error'>{errors.Descripcion.message}</span>}
                 </div>
 
 
-                <div className="form-group">
+                <div className="form-group mb-3 m-4">
                     <label htmlFor="Paciente" style={{ color: 'white' }}> Paciente :</label>
                     <input
                         type="number"
@@ -55,7 +55,7 @@ export default function TratamientosRegistro() {
                     {errors.Paciente && <span style={{ color: 'white' }} className='error'>{errors.Paciente.message}</span>}
                 </div>
 
-                <div className="form-group">
+                <div className="form-group mb-3 m-4">
                     <label htmlFor="Medico" style={{ color: 'white' }}> Medico :</label>
                     <input
                         type="number"

@@ -35,12 +35,12 @@ export default function MedicosRegistro() {
 
     return (
         <div className='container_app'>
-            <div style={{ textAlign: 'left', marginRight: '20px', marginTop: '20px', fontSize: '24px', color: 'white' }}>
+            <div className='text-center mb-4 display-5' style={{ textAlign: 'left', marginRight: '20px', marginTop: '20px',  color: 'white' }}>
                 Registro de Medicos
             </div>
             <form onSubmit={handleSubmit(onSubmit)}>
 
-                <div className="form-group">
+                <div className="form-group mb-3 m-4">
                     <label htmlFor="Matricula" style={{ color: 'white' }}> Matricula Nº :</label>
                     <input type="number" className="form-control" id="Matricula" {...register("Matricula", {
                         required: 'Matricula es requerido',
@@ -52,7 +52,7 @@ export default function MedicosRegistro() {
                     {errors.Matricula && <span className='error' style={{ color: 'white' }}>{errors.Matricula.message}</span>}
                 </div>
 
-                <div className="form-group">
+                <div className="form-group mb-3 m-4">
                     <label htmlFor="NumDoc" style={{ color: 'white' }}> Numero de documento :</label>
                     <input
                         type="text"
@@ -69,7 +69,7 @@ export default function MedicosRegistro() {
                     {errors.NumDoc && <span className='error' style={{ color: 'white' }}>{errors.NumDoc.message}</span>}
                 </div>
 
-                <div className="form-group">
+                <div className="form-group mb-3 m-4">
                     <label htmlFor="Nombre" style={{ color: 'white' }}> Nombre :</label>
                     <input
                         type="text"
@@ -91,7 +91,7 @@ export default function MedicosRegistro() {
                     {errors.Nombre && <span className='error' style={{ color: 'white' }}>{errors.Nombre.message}</span>}
                 </div>
 
-                <div className="form-group">
+                <div className="form-group mb-3 m-4">
                     <label htmlFor="Apellido" style={{ color: 'white' }}> Apellido :</label>
                     <input
                         type="text"
@@ -113,7 +113,7 @@ export default function MedicosRegistro() {
                     {errors.Apellido && <span className='error' style={{ color: 'white' }}>{errors.Apellido.message}</span>}
                 </div>
 
-                <div className="form-group">
+                <div className="form-group mb-3 m-4">
                     <label htmlFor="Especialidad" style={{ color: 'white' }}> Especialidad :</label>
                     <select className="form-control" id="Especialidad" {...register("Especialidad", { required: 'Este campo es requerido' })}>
                         {especialidades.map(Especialidad => (

@@ -38,13 +38,13 @@ export default function SucursalesRegistro() {
 
     return (
         <div className='container_app'>
-            <div style={{ textAlign: 'left', marginRight: '20px', marginTop: '20px', fontSize: '24px', color: 'white' }}>
+            <div className='text-center mb-4 display-5' style={{ textAlign: 'left', marginRight: '20px', marginTop: '20px', color: 'white' }}>
                 Registro de Sucursales
             </div>
             <form onSubmit={handleSubmit(onSubmit)}>
 
 
-                <div className="form-group">
+                <div className="form-group mb-3 m-4">
                     <label htmlFor="Nombre" style={{ color: 'white' }}> Nombre :</label>
                     <input
                         type="text"
@@ -65,7 +65,7 @@ export default function SucursalesRegistro() {
                     />
                     {errors.Nombre && <span style={{ color: 'white' }} className='error'>{errors.Nombre.message}</span>}
                 </div>
-                <div className="form-group">
+                <div className="form-group mb-3 m-4">
                     <label htmlFor="Provincia" style={{ color: 'white' }}> Provincia :</label>
                     <select className="form-control" id="Provincia" {...register("Provincia", { required: 'Este campo es requerido' })}>
                         {provincias.map(Provincia => (
@@ -78,7 +78,7 @@ export default function SucursalesRegistro() {
                 </div>
 
 
-                <div className="form-group">
+                <div className="form-group mb-3 m-4">
                     <label htmlFor="Direcc" style={{ color: 'white' }}> Direccion :</label>
                     <input type="text" className="form-control" id="Direcc" {...register("Direcc", { required: 'Este campo es requerido', maxLength: { value: 50, message: 'La longitud máxima es de 50 caracteres' }, minLength: { value: 10, message: 'La longitud minima es de 10 caracteres' } })} />
                     {errors.Direcc && <span style={{ color: 'white' }} className='error'>{errors.Direcc.message}</span>}
