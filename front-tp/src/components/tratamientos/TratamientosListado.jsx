@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import backend from '../../services/tratamientos.service.js';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { Link, useNavigate } from 'react-router-dom';
+import '../../styles/Servicios.css';
 
 export default function TratamientosListado() {
     const [rows, setRows] = useState([])    
@@ -66,9 +67,9 @@ export default function TratamientosListado() {
 
     return (
         <div className="container mt-5">
-            <h5 className="text-center mb-4">Consulta de Datos</h5>
+            <h5 className="consultaDatos text-center mb-2 display-4">Consulta de Tratamientos</h5>
             <div className='mb-4 mx-1'>
-                <Link className='btn btn-primary' to='/tratamientosRegistro'>Registrar tratamientos</Link>
+                <Link className='btn btn-success' to='/tratamientosRegistro'>Registrar tratamiento</Link>
             </div>
             <div className="mb-4">
                 <input type="text" 
@@ -82,10 +83,12 @@ export default function TratamientosListado() {
                 <table className="table table-striped table-hover">
                     <thead className="table-dark">                        
                         <tr>
-                            <th scope="col">Id Tratamiento</th>
-                            <th scope="col">Descripcion</th>
-                            <th scope="col">Medico</th>
-                            <th scope="col">Paciente</th>
+                            <th className='tablaSucurs' scope="col">Id Tratamiento</th>
+                            <th className='tablaSucurs' scope="col">Descripcion</th>
+                            <th  className='tablaSucurs' scope="col">Medico</th>
+                            <th  className='tablaSucurs' scope="col">Paciente</th>
+                            <th className='m-3 palabritas tablaSucurs' scope="col">Acciones Posibles</th>
+
                         </tr>
                     </thead>
                     <tbody>
@@ -129,7 +132,7 @@ export default function TratamientosListado() {
                     </tbody>
                 </table>
             </div>
-            <div className="text-center mt-4">
+            <div className="text-center mt-3 d-grid gap-2">
                 <Link to='/inicio' className='btn btn-primary mx-1 mb-4'>Volver al inicio</Link>
             </div>
         </div>

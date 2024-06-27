@@ -5,6 +5,23 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-image: url('./images/gabigol263402.jpg');
+  
+  /* Asegura que la imagen de fondo cubra todo el espacio disponible */
+  background-size: cover;
+  
+  /* La imagen de fondo no se repite */
+  background-repeat: no-repeat;
+  
+  /* La imagen de fondo está centrada */
+  background-position: center center;
+  
+  /* Establece un color de fondo con transparencia (el color negro es solo un ejemplo) */
+  background-color: rgba(0, 0, 0, 0.829); /* Ajusta la transparencia modificando el último valor (0.5) */
+  
+  /* Mezcla el color de fondo con la imagen para lograr el efecto de transparencia */
+  background-blend-mode: darken;
+  background-attachment: fixed;
 }
 
 code {

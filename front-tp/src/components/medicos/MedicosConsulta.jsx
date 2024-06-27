@@ -65,9 +65,9 @@ export default function MedicosConsulta() {
 
     return (
         <div className="container mt-5">
-            <h5 className="text-center mb-4">Medicos</h5>
+            <h4 className="consultaDatos text-center mb-2 display-4">Nuestros Medicos</h4>
             <div className='mb-4 mx-1'>
-                <Link className='btn btn-primary' to='/medicosRegistro'>Registrar Medico</Link>
+                <Link className='btn btn-success' to='/medicosRegistro'>Nuevo Medico</Link>
             </div>
             <div className="mb-4">
                 <input type="text" 
@@ -81,11 +81,12 @@ export default function MedicosConsulta() {
                 <table className="table table-striped table-hover">
                     <thead className="table-dark">                        
                         <tr>
-                            <th scope="col">Matricula</th>
-                            <th scope="col">Numero de Documento</th>
-                            <th scope="col">Nombre</th>
-                            <th scope="col">Apellido</th>
-                            <th scope="col">Especialidad</th>
+                            <th className='tablaSucurs' scope="col">Matricula</th>
+                            <th className='tablaSucurs' scope="col">Numero de Documento</th>
+                            <th className='tablaSucurs' scope="col">Nombre</th>
+                            <th className='tablaSucurs' scope="col">Apellido</th>
+                            <th className='tablaSucurs' scope="col">Especialidad</th>
+                            <th className='m-3 palabritas tablaSucurs' scope="col">Acciones Posibles</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -130,7 +131,7 @@ export default function MedicosConsulta() {
                     </tbody>
                 </table>
             </div>
-            <div className="text-center mt-4">
+            <div className="text-center mt-3 d-grid gap-2">
                 <Link to='/inicio' className='btn btn-primary mx-1 mb-4'>Volver al inicio</Link>
             </div>
         </div>

@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import backend from '../../services/sucursales.service.js';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { Link, useNavigate } from 'react-router-dom';
+import '../../styles/ListadoSucur.css';
+
 
 export default function SucursalesListado() {
     const [rows, setRows] = useState([])    
@@ -66,26 +68,28 @@ export default function SucursalesListado() {
 
     return (
         <div className="container mt-5">
-            <h4 className="text-center mb-4">Consulta de Datos</h4>
+            <h4 className="consultaDatos text-center mb-2 display-4">Consulta de Sucursales</h4>
             <div className='mb-4 mx-1'>
-                <Link className='btn btn-primary' to='/sucursalesRegistro'>Registrar sucursal</Link>
+                <Link className='btn btn-success' to='/sucursalesRegistro'>Nueva Sucursal</Link>
             </div>
             <div className="mb-4">
                 <input type="text" 
-                className="form-control" 
+                className="form-control " 
                 placeholder="Filtrar por Id" 
                 value={filter} 
                 onChange={handleFilterChange}
                 />
             </div>
             <div className="table-responsive">
-                <table className="table table-striped table-hover">
+                <table className="table table-striped table-hover ">
                     <thead className="table-dark">                        
                         <tr>
-                            <th scope="col">Id Sucursal</th>
-                            <th scope="col">Nombre</th>
-                            <th scope="col">Provincia</th>
-                            <th scope="col">Direcc</th>
+                            <th className='tablaSucurs' scope="col">Id Sucursal</th>
+                            <th className='tablaSucurs' scope="col">Nombre</th>
+                            <th className='tablaSucurs' scope="col">Provincia</th>
+                            <th className='tablaSucurs' scope="col">Direcc</th>
+                            <th className='m-3 palabritas tablaSucurs' scope="col">Acciones Posibles</th>
+                            
                         </tr>
                     </thead>
                     <tbody>
@@ -129,8 +133,8 @@ export default function SucursalesListado() {
                     </tbody>
                 </table>
             </div>
-            <div className="text-center mt-4">
-                <Link to='/inicio' className='btn btn-primary mx-1 mb-4'>Volver al inicio</Link>
+            <div className="text-center mt-3 d-grid gap-2">
+                <Link to='/inicio' className='btn btn-primary mx-1 mb-4 '>Volver al inicio</Link>
             </div>
         </div>
     );

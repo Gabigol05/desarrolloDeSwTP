@@ -66,9 +66,9 @@ export default function PacientesListado() {
 
     return (
         <div className="container mt-5">
-            <h4 className="text-center mb-4">Consulta de Datos</h4>
+            <h4 className="consultaDatos text-center mb-2 display-4">Lista de Pacientes</h4>
             <div className='mb-4 mx-1'>
-                <Link className='btn btn-primary' to='/registrarPaciente'>Registrar paciente</Link>
+                <Link className='btn btn-success' to='/registrarPaciente'>Nuevo Paciente</Link>
             </div>
             <div className="mb-4">
                 <input type="text" 
@@ -82,13 +82,14 @@ export default function PacientesListado() {
                 <table className="table table-striped table-hover">
                     <thead className="table-dark">                        
                         <tr>
-                            <th scope="col">Numero Documento</th>
-                            <th scope="col">Nombre</th>
-                            <th scope="col">Apellido</th>
-                            <th scope="col">Mail</th>
-                            <th scope="col">Fecha Nacimiento</th>
-                            <th scope="col">Provincia</th>
-                            <th scope="col">Direccion</th>
+                            <th className='tablaSucurs' scope="col">DNI</th>
+                            <th className='tablaSucurs' scope="col">Nombre</th>
+                            <th className='tablaSucurs' scope="col">Apellido</th>
+                            <th className='tablaSucurs' scope="col">Mail</th>
+                            <th className='tablaSucurs' scope="col">Fecha Nacimiento</th>
+                            <th className='tablaSucurs' scope="col">Provincia</th>
+                            <th className='tablaSucurs' scope="col">Direccion</th>
+                            <th className='m-3 palabritas tablaSucurs'scope="col">Acciones Posibles</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -135,7 +136,7 @@ export default function PacientesListado() {
                     </tbody>
                 </table>
             </div>
-            <div className="text-center mt-4">
+            <div className="text-center mt-3 d-grid gap-2">
                 <Link to='/inicio' className='btn btn-primary mx-1 mb-4'>Volver al inicio</Link>
             </div>
         </div>

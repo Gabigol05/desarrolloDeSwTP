@@ -3,7 +3,7 @@ import { NavLink} from "react-router-dom";
 
 function Menu() {
   return (
-    <nav className="navbar navbar-dark bg-dark navbar-expand-md">
+    <nav className="navbar navbar-dark bg-dark navbar-expand-md ">
       <div className="container-fluid">
         <a className="navbar-brand" href="#!">
           <i className="fa fa-industry"></i>
@@ -72,7 +72,7 @@ function Menu() {
               <NavLink className="nav-link" to="/aboutus">
                 Sobre Nosotros
               </NavLink>
-            </li> 
+            </li>             
           </ul>
         </div>
       </div>

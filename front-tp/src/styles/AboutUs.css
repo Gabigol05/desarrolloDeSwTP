@@ -1,0 +1,14 @@
+.container {
+    display: flex;
+    flex-direction: column;
+}
+
+.header-section, .content-section, .image-section {
+    margin: 20px;
+    padding: 10px;
+}
+
+.image-section .image-container {
+    display: inline-block;
+    margin-right: 20px;
+}
