@@ -334,7 +334,7 @@ const tratamientos = sequelize.define(
   ,{timestamps:false}
 )
 
-const obra_social = sequelize.define(
+const obraSocials = sequelize.define(
   "obraSocial",
   {
     IdObraSocial: {
@@ -483,7 +483,7 @@ module.exports = {
   medicos,
   especialidades,
   tratamientos,
-  obra_social,
+  obraSocials,
   sucursales,
   servicios,
   usuarios,

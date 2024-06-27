@@ -1,18 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import backend from '../../services/medicos.service.js';
+import 'bootstrap/dist/css/bootstrap.min.css';
 import { Link, useNavigate } from 'react-router-dom';
 
 export default function MedicosConsulta() {
-    const [rows, setRows] = useState([])
+    const [rows, setRows] = useState([])    
     const [filter, setFilter] = useState('');
     const navigate = useNavigate()
+
     const loadData = async () => {
         try {
-            const res = await backend.obtenerMedicos();
-            setRows(res);
-        }   
+            const res = await backend.Buscar();
+            setRows(res.Items);
+        }
         catch (error) {
-            console.error('Error al obtener los datos de los medicos:', error);
+            console.error('Error al obtener los datos:', error);
         }
     }
 
@@ -20,14 +22,20 @@ export default function MedicosConsulta() {
         loadData();
     }, []);
 
+
     useEffect(() => {
         const filasFiltradas = async () => {
             if(filter){
                 try {
-                const filasFiltradas = await backend.obtenerMedicoPorNombre(filter);
-                setRows(filasFiltradas);
+                    let resultado = await backend.obtenerPorMatricula(filter);
+                    console.log(resultado);
+                    // Verifica si el resultado no es un array y conviértelo en uno si es necesario
+                    if (!Array.isArray(resultado)) {
+                        resultado = [resultado]; // Convierte el objeto en un array de un solo elemento
+                    }
+                    setRows(resultado);
                 } catch (error){
-                console.error('Error al obtener los datos:', error);
+                    console.error('Error al obtener los datos:', error);
                 }
             } else {
                 loadData();
@@ -39,35 +47,45 @@ export default function MedicosConsulta() {
     const handleFilterChange = (e) => {
         setFilter(e.target.value);
     }
-    
-    const handleDeleteUser = async (Id_arbitro) => {
-        await backend.eliminarArbitro(Id_arbitro)
+
+    function confirmarYEliminar(Matricula) {
+        // Paso 1: Mostrar un cuadro de diálogo de confirmación
+        const esConfirmado = window.confirm("¿Estás seguro de que deseas eliminar este médico?");
+        if (esConfirmado) {
+            // Si el usuario confirma, ejecutar la lógica de eliminación
+            handleDeleteUser(Matricula);
+        }
+        // Si el usuario no confirma, no hacer nada
+    }
+
+    const handleDeleteUser = async (Matricula) => {
+        await backend.eliminarMedico(Matricula)
         await loadData()
     }
 
     return (
         <div className="container mt-5">
-            <h5 className="text-center mb-4">Consulta de Datos</h5>
+            <h5 className="text-center mb-4">Medicos</h5>
             <div className='mb-4 mx-1'>
-                <Link className='btn btn-primary' to='/registrarMedico'>Registrar Medico</Link>
+                <Link className='btn btn-primary' to='/medicosRegistro'>Registrar Medico</Link>
             </div>
             <div className="mb-4">
                 <input type="text" 
                 className="form-control" 
-                placeholder="Escriba el nombre del medico a buscar..." 
+                placeholder="Filtrar por Matricula" 
                 value={filter} 
                 onChange={handleFilterChange}
                 />
             </div>
             <div className="table-responsive">
                 <table className="table table-striped table-hover">
-                    <thead className="table-dark">
+                    <thead className="table-dark">                        
                         <tr>
                             <th scope="col">Matricula</th>
                             <th scope="col">Numero de Documento</th>
                             <th scope="col">Nombre</th>
-                            <th scope="col">Apellido</th>                            
-                            <th scope="col">Especialidad</th>                            
+                            <th scope="col">Apellido</th>
+                            <th scope="col">Especialidad</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -75,13 +93,14 @@ export default function MedicosConsulta() {
                         rows && rows.map((item) => {
                             return (
                                 <tr key={item.Matricula}>
+                                    <td>{item.Matricula}</td>
                                     <td>{item.NumDoc}</td>
                                     <td>{item.Nombre}</td>
                                     <td>{item.Apellido}</td>
                                     <td>{item.Especialidad}</td>                                    
                                     <td>
                                         <button
-                                        onClick={async () => await handleDeleteUser(item.Matricula)}
+                                        onClick={async () => await confirmarYEliminar(item.Matricula)}
                                         className="btn btn-danger"
                                         style={{
                                             backgroundColor: "#8B0000",
@@ -94,9 +113,8 @@ export default function MedicosConsulta() {
                                             style={{ fontSize: "16px", color: "white" }}
                                         ></i>
                                         Eliminar</button>
-
                                         <button
-                                            onClick={() => navigate(`/actualizarArbitro/${item.Matricula}`)}
+                                            onClick={() => navigate(`/medicosActualizacion/${item.Matricula}`)}
                                             className="btn btn-success"
                                             style={{
                                                 backgroundColor: "#006400",
@@ -112,6 +130,11 @@ export default function MedicosConsulta() {
                     </tbody>
                 </table>
             </div>
+            <div className="text-center mt-4">
+                <Link to='/inicio' className='btn btn-primary mx-1 mb-4'>Volver al inicio</Link>
+            </div>
         </div>
     );
 }
+
+export  {MedicosConsulta};

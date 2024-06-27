@@ -1,34 +1,45 @@
-import axios from 'axios';
-const apiUrl = 'http://localhost:4000/api/medicos';
+//pacientes.service.js
+import axios from 'axios'
+const URL = 'http://localhost:4000/api/medicos'
 
-const obtenerMedicos = async () => {
-    const response = await axios.get(URL);
+
+async function Buscar() {
+    try {
+        const response = await axios.get(URL);
+        console.log(response.data);
+        return response.data;
+    } catch (error) {
+        console.error('Error al realizar la petición:', error);
+        throw error; 
+    }
+}
+
+async function Grabar(medicos){
+
+    try {
+        const res = await axios.post(URL, medicos,{
+            headers: {'Content-Type':  'application/json' }
+        });
+        return res;
+    } catch (error) {
+        console.error(error);
+        return error;
+    }
+}
+
+const obtenerPorMatricula = async (Matricula) => {
+    const response = await axios.get(`${URL}/${Matricula}`);
     return response.data;
 };
 
-const obtenerMedicoPorId = async (matricula) => {
-    const response = await axios.get(`${apiUrl}/obtenerMedicoPorId/${matricula}`);
+const actualizarMedico = async (Matricula, Medico) => {
+    const response = await axios.put(`${URL}/${Matricula}`, Medico);
     return response.data;
 };
 
-const obtenerMedicoPorNombre = async (nombre) => {
-    const response = await axios.get(`${apiUrl}/obtenerMedicoPorNombre/${nombre}`);
+const eliminarMedico = async (id) => {
+    const response = await axios.delete(`${URL}/${id}`);
     return response.data;
 };
 
-const crearMedico = async (medico) => {
-    const response = await axios.post(`${apiUrl}/crearMedico`, medico);
-    return response.data;
-};
-
-const actualizarMedico = async (matricula, medico) => {
-    const response = await axios.put(`${apiUrl}/actualizarMedico/${matricula}`, medico);
-    return response.data;
-};
-
-const eliminarMedico = async (matricula) => {
-    const response = await axios.delete(`${apiUrl}/eliminarMedico/${matricula}`);
-    return response.data;
-};
-
-export default { obtenerMedicos,obtenerMedicoPorId ,obtenerMedicoPorNombre , crearMedico, actualizarMedico, eliminarMedico };
+export default {Buscar, Grabar, obtenerPorMatricula, actualizarMedico, eliminarMedico}

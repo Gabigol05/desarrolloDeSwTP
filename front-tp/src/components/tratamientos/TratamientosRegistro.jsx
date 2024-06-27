@@ -1,0 +1,84 @@
+import React from 'react';
+import { useForm } from 'react-hook-form';
+import servicios from '../../services/tratamientos.service';
+import { useNavigate } from 'react-router-dom';
+// import servicios from '../../services/tratamientos.service';
+
+export default function TratamientosRegistro() {
+    const { register, handleSubmit, formState: { errors }, reset } = useForm();
+    const navigate = useNavigate();
+    const onSubmit = async (data) => {
+
+        try {
+            const res = await servicios.Grabar(data);
+            if (res.status === 200) {
+                alert('Registro exitoso');
+                reset();
+                navigate('/tratamientos');
+            } else {
+                alert('Error al registrar: ' + res.statusText);
+            }
+        } catch (error) {
+            alert('Error al registrar: ' + error.message);
+        }
+    }
+
+    return (
+        <div className='container_app'>
+            <div style={{ textAlign: 'left', marginRight: '20px', marginTop: '20px', fontSize: '24px' }}>
+                Registro de Pacientes
+            </div>
+            <form onSubmit={handleSubmit(onSubmit)}>
+                
+
+            <div className="form-group">
+                    <label htmlFor="Descripcion"> Descripcion:</label>
+                    <input type="text" className="form-control" id="Descripcion" {...register("Descripcion", { required: 'Este campo es requerido', maxLength: { value: 150, message: 'La longitud máxima es de 150 caracteres' }, minLength: { value: 10, message: 'La longitud minima es de 10 caracteres' } })} />
+                    {errors.Descripcion && <span className='error'>{errors.Descripcion.message}</span>}
+                </div>
+
+
+                <div className="form-group">
+                    <label htmlFor="Paciente">Id Paciente:</label>
+                    <input
+                        type="number"
+                        className="form-control"
+                        id="Paciente"
+                        {...register("Paciente", {
+                            required: 'Este campo es requerido',
+                            pattern: {
+                                value: /^\d+$/,
+                                message: 'Solo se permiten números'
+                            }
+                        })}
+                    />
+                    {errors.Paciente && <span className='error'>{errors.Paciente.message}</span>}
+                </div>
+
+                <div className="form-group">
+                    <label htmlFor="Medico">Matricula Medico:</label>
+                    <input
+                        type="number"
+                        className="form-control"
+                        id="Medico"
+                        {...register("Medico", {
+                            required: 'Este campo es requerido',
+                            pattern: {
+                                value: /^\d+$/,
+                                message: 'Solo se permiten números'
+                            }
+                        })}
+                    />
+                    {errors.Medico && <span className='error'>{errors.Medico.message}</span>}
+                </div>
+
+                <div className="form-group text-center mt-3">
+                    <button type="submit" className="btn btn-primary mx-1">Registrar</button>
+                    <button type="button" className="btn btn-primary mx-1" onClick={() => navigate("/tratamientos")}>Volver</button>
+                </div>
+            </form>
+        </div>
+    );
+}
+
+export { TratamientosRegistro};

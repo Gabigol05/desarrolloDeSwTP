@@ -1,0 +1,139 @@
+import React, { useState, useEffect } from 'react';
+import backend from '../../services/tratamientos.service.js';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import { Link, useNavigate } from 'react-router-dom';
+
+export default function TratamientosListado() {
+    const [rows, setRows] = useState([])    
+    const [filter, setFilter] = useState('');
+    const navigate = useNavigate()
+
+    const loadData = async () => {
+        try {
+            const res = await backend.Buscar();
+            setRows(res.Items);
+        }
+        catch (error) {
+            console.error('Error al obtener los datos:', error);
+        }
+    }
+
+    useEffect(() => {
+        loadData();
+    }, []);
+
+
+
+
+    useEffect(() => {
+        const filasFiltradas = async () => {
+            if(filter){
+                try {
+                    let resultado = await backend.obtenerPorId(filter);
+                    // Verifica si el resultado no es un array y conviértelo en uno si es necesario
+                    if (!Array.isArray(resultado)) {
+                        resultado = [resultado]; // Convierte el objeto en un array de un solo elemento
+                    }
+                    setRows(resultado);
+                } catch (error){
+                    console.error('Error al obtener los datos:', error);
+                }
+            } else {
+                loadData();
+            }
+        };
+        filasFiltradas();
+    }, [filter]);
+
+    const handleFilterChange = (e) => {
+        setFilter(e.target.value);
+    }
+
+    function confirmarYEliminar(idTratamiento) {
+        // Paso 1: Mostrar un cuadro de diálogo de confirmación
+        const esConfirmado = window.confirm("¿Estás seguro de que deseas eliminar este tratamiento?");
+        if (esConfirmado) {
+            // Si el usuario confirma, ejecutar la lógica de eliminación
+            handleDeleteUser(idTratamiento);
+        }
+        // Si el usuario no confirma, no hacer nada
+    }
+
+    const handleDeleteUser = async (IdTratamiento) => {
+        await backend.eliminarTratamiento(IdTratamiento)
+        await loadData()
+    }
+
+    return (
+        <div className="container mt-5">
+            <h5 className="text-center mb-4">Consulta de Datos</h5>
+            <div className='mb-4 mx-1'>
+                <Link className='btn btn-primary' to='/tratamientosRegistro'>Registrar tratamientos</Link>
+            </div>
+            <div className="mb-4">
+                <input type="text" 
+                className="form-control" 
+                placeholder="Filtrar por Id" 
+                value={filter} 
+                onChange={handleFilterChange}
+                />
+            </div>
+            <div className="table-responsive">
+                <table className="table table-striped table-hover">
+                    <thead className="table-dark">                        
+                        <tr>
+                            <th scope="col">Id Tratamiento</th>
+                            <th scope="col">Descripcion</th>
+                            <th scope="col">Medico</th>
+                            <th scope="col">Paciente</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {
+                        rows && rows.map((item) => {
+                            return (
+                                <tr key={item.IdTratamiento}>
+                                    <td>{item.IdTratamiento}</td>
+                                    <td>{item.Descripcion}</td>
+                                    <td>{item.Medico}</td>
+                                    <td>{item.Paciente}</td>
+                                    <td>
+                                        <button
+                                        onClick={async () => await confirmarYEliminar(item.IdTratamiento)}
+                                        className="btn btn-danger"
+                                        style={{
+                                            backgroundColor: "#8B0000",
+                                            border: "none",
+                                            margin: "4px",
+                                        }}
+                                        >
+                                        <i
+                                            className="bi bi-trash-fill"
+                                            style={{ fontSize: "16px", color: "white" }}
+                                        ></i>
+                                        Eliminar</button>
+                                        <button
+                                            onClick={() => navigate(`/tratamientosActualizacion/${item.IdTratamiento}`)}
+                                            className="btn btn-success"
+                                            style={{
+                                                backgroundColor: "#006400",
+                                                border: "none",
+                                                margin: "4px",
+                                            }}
+                                        >Actualizar</button>
+                                    </td>
+                                </tr>
+                            )
+                        })
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div className="text-center mt-4">
+                <Link to='/inicio' className='btn btn-primary mx-1 mb-4'>Volver al inicio</Link>
+            </div>
+        </div>
+    );
+}
+
+export  {TratamientosListado};

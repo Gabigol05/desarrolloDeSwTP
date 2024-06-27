@@ -29,26 +29,45 @@ function Menu() {
               </NavLink>
             </li>
             <li className="nav-item">
-              <NavLink className="nav-link" to="/sucursales">
+              <NavLink className="nav-link" to="/sucursalesListado">
                 Nuestras Sucursales
               </NavLink>
             </li>
             <li className="nav-item">
-              <NavLink className="nav-link" to="/medicos">
+              <NavLink className="nav-link" to="/medicosConsulta">
                 Nuestros Médicos
               </NavLink>
             </li>
             <li className="nav-item">
-              <NavLink className="nav-link" to="/pacientes">
-                Pacientes
+              <NavLink className="nav-link" to="/pacientesListado">
+                PacientesListado
               </NavLink>
             </li>
-           {/* <li className="nav-item">
-              <NavLink className="nav-link" to="/tratemientos">
+            <li className="nav-item">
+              <NavLink className="nav-link" to="/servicios">
+                Servicios
+              </NavLink>
+            </li>
+            <li className="nav-item">
+              <NavLink className="nav-link" to="/provincias">
+                Provincias
+              </NavLink>
+            </li>
+            <li className="nav-item">
+              <NavLink className="nav-link" to="/obraSocial">
+                Obra Social
+              </NavLink>
+            </li>
+            <li className="nav-item">
+              <NavLink className="nav-link" to="/especialidades">
+                Especialidades
+              </NavLink>
+            </li>
+           <li className="nav-item">
+              <NavLink className="nav-link" to="/tratamientos">
                 Tratamientos
               </NavLink>
             </li> 
-            !!esto lo vemos cuando veamos la parte de tratamientos*/}
           </ul>
         </div>
       </div>

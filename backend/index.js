@@ -1,26 +1,19 @@
 const express = require("express");
-
+const cors = require('cors');
 // crear servidor
 const app = express();
+
+// Aplicar CORS a todas las respuestas
+app.use(cors());
+
 app.use(express.json()); // para poder leer json en el body
 
-
 require("./base-orm/sqlite-init");  // crear base si no existe
-
-const cors = require("cors");
-app.use(
-  cors({
-    origin: "*", // origin: 'https://dds-frontend.azurewebsites.net'
-  })
-);
 
 // controlar ruta
 app.get("/", (req, res) => {
   res.send("Backend inicial");
 });
-
-
-
 
 const pacientesRouter = require("./routes/pacientes");
 app.use(pacientesRouter);
@@ -34,35 +27,27 @@ app.use(medicosRouter);
 const sucursalesRouter = require("./routes/sucursales");
 app.use(sucursalesRouter);
 
-
-
 const tratamientoRouter = require("./routes/tratamientos");
 app.use(tratamientoRouter);
 
-/*faltan implementar estas rutas...........
-const provinciasRouter = require("./routes/provincias");
-app.use(provinciasRouter);*/
+const serviciosRouter = require("./routes/servicios");
+app.use(serviciosRouter);
 
-// const especialidadesRouter = require("./routes/especialidades");
-// app.use(especialidadesRouter);
+const provinciasRouter = require("./routes/provincias");
+app.use(provinciasRouter);
+
+const obraSocialRouter = require("./routes/obraSocial");
+app.use(obraSocialRouter);
+
+const especialidadesRouter = require("./routes/especialidades");
+app.use(especialidadesRouter);
+
+// Aquí continúan tus rutas...
 
 //levantar servidor
-/*const port = 4000;
+const port = 4000;
 app.listen(port, () => {
     console.log(`sitio escuchando en el puerto ${port}`);
-});*/
+});
 
-
-
-
-// levantar servidor
-if (!module.parent) {   // si no es llamado por otro módulo, es decir, si es el módulo principal -> levantamos el servidor
-    const port = process.env.PORT || 4000;   // en producción se usa el puerto de la variable de entorno PORT
-    app.locals.fechaInicio = new Date();
-    app.listen(port, () => {
-      console.log(`sitio escuchando en el puerto ${port}`);
-    });
-  }  
-
-
-module.exports = app; // para testing*/
+module.exports = app; // para testing

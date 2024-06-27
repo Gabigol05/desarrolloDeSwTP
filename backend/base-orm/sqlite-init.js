@@ -164,17 +164,17 @@ if (!existe) {
     //tabla obra social
     existe = false;
     res = await db.get(
-        "SELECT count(*) as contar FROM sqlite_schema WHERE type = 'table' and name= 'obraSocial'",
+        "SELECT count(*) as contar FROM sqlite_schema WHERE type = 'table' and name= 'obraSocials'",
         []
     );
     if (res.contar > 0) existe = true;
     if (!existe) {
         await db.run(
-            "CREATE table obraSocial( IdObraSocial INTEGER PRIMARY KEY AUTOINCREMENT, Nombre TEXT NOT NULL);"
+            "CREATE table obraSocials( IdObraSocial INTEGER PRIMARY KEY AUTOINCREMENT, Nombre TEXT NOT NULL);"
         );
         console.log("tabla obra sociales creada!");
         await db.run(`
-            INSERT INTO obraSocial (Nombre) VALUES ('ASPURC'), ('APROSS'), ('OSDE'), ('OSPI'), ('OSIC'), ('OSPM'), ('OSUT'), ('OSSACRA'), ('OSAM'), ('OSPACA')
+            INSERT INTO obraSocials (Nombre) VALUES ('ASPURC'), ('APROSS'), ('OSDE'), ('OSPI'), ('OSIC'), ('OSPM'), ('OSUT'), ('OSSACRA'), ('OSAM'), ('OSPACA')
             `, (err) => {
             if (err) {
                 console.error("Error al insertar datos en la tabla de obra social:", err.message);

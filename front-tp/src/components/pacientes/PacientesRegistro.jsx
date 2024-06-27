@@ -6,16 +6,16 @@ import { useNavigate } from 'react-router-dom';
 export default function PacientesRegistro() {
     const { register, handleSubmit, formState: { errors }, reset } = useForm();
     const provincias = [
-        { Id: 1, Nombre: 'Córdoba' },
-        { Id: 2, Nombre: 'Santa Fe' },
-        { Id: 3, Nombre: 'Tucuman' },
-        { Id: 4, Nombre: 'San Juan' },
-        { Id: 5, Nombre: 'Buenos Aires' },
-        { Id: 6, Nombre: 'Salta' },
-        { Id: 7, Nombre: 'La Pampa' },
-        { Id: 8, Nombre: 'San Luis' },
-        { Id: 9, Nombre: 'Chaco' },
-        { Id: 10, Nombre: 'Misiones' }
+        { IdProvincia: 1, Nombre: 'Córdoba' },
+        { IdProvincia: 2, Nombre: 'Santa Fe' },
+        { IdProvincia: 3, Nombre: 'Tucuman' },
+        { IdProvincia: 4, Nombre: 'San Juan' },
+        { IdProvincia: 5, Nombre: 'Buenos Aires' },
+        { IdProvincia: 6, Nombre: 'Salta' },
+        { IdProvincia: 7, Nombre: 'La Pampa' },
+        { IdProvincia: 8, Nombre: 'San Luis' },
+        { IdProvincia: 9, Nombre: 'Chaco' },
+        { IdProvincia: 10, Nombre: 'Misiones' }
     ];
     const navigate = useNavigate();
     const onSubmit = async (data) => {
@@ -24,11 +24,10 @@ export default function PacientesRegistro() {
 
         try {
             const res = await servicios.Grabar(data);
-            console.log(res)
             if (res.status === 200) {
                 alert('Registro exitoso');
                 reset();
-                navigate('/proveedoresListado');
+                navigate('/pacientesListado');
             } else {
                 alert('Error al registrar: ' + res.statusText);
             }
@@ -39,7 +38,11 @@ export default function PacientesRegistro() {
 
     return (
         <div className='container_app'>
+            <div style={{ textAlign: 'left', marginRight: '20px', marginTop: '20px', fontSize: '24px' }}>
+                Registro de Pacientes
+            </div>
             <form onSubmit={handleSubmit(onSubmit)}>
+                
 
                 <div className="form-group">
                     <label htmlFor="NumDoc">Numero de Documento:</label>
@@ -84,6 +87,23 @@ export default function PacientesRegistro() {
                     })} />
                     {errors.Mail && <span className='error'>{errors.Mail.message}</span>}
                 </div>
+{/* 
+                <div className="form-group">
+                    <label htmlFor="Provincia">Provincia:</label>
+                    <input
+                        type="text"
+                        className="form-control"
+                        id="Provincia"
+                        {...register("Provincia", {
+                            required: 'Este campo es requerido',
+                            pattern: {
+                                value: /^\d+$/,
+                                message: 'Solo se permiten números'
+                            }
+                        })}
+                    />
+                    {errors.Provincia && <span className='error'>{errors.Provincia.message}</span>}
+                </div> */}
 
                 <div className="form-group">
                     <label htmlFor="Provincia">Provincia:</label>
@@ -130,7 +150,7 @@ export default function PacientesRegistro() {
 
                 <div className="form-group text-center mt-3">
                     <button type="submit" className="btn btn-primary mx-1">Registrar</button>
-                    <button type="button" className="btn btn-primary mx-1" onClick={() => navigate("/proveedores")}>Volver</button>
+                    <button type="button" className="btn btn-primary mx-1" onClick={() => navigate("/pacientesListado")}>Volver</button>
                 </div>
             </form>
         </div>

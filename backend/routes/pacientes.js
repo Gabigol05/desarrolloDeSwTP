@@ -198,10 +198,7 @@ router.put("/api/pacientes/:id",  async (req, res) => {
       ],
       where: { IdPaciente: req.params.id },
     });
-    if (!item) {
-      res.status(404).json({ message: "Paciente no encontrado" });
-      return;
-    }
+
     IdPaciente = req.body.IdPaciente,
       item.NumDoc = req.body.NumDoc,
       item.Nombre = req.body.Nombre,
@@ -212,20 +209,7 @@ router.put("/api/pacientes/:id",  async (req, res) => {
       item.Direcc = req.body.Direcc,
       await item.save();
 
-    // otra forma de hacerlo
-    // let data = await db.articulos.update(
-    //   {
-    //     Nombre: req.body.Nombre,
-    //     Precio: req.body.Precio,
-    //     CodigoDeBarra: req.body.CodigoDeBarra,
-    //     IdArticuloFamilia: req.body.IdArticuloFamilia,
-    //     Stock: req.body.Stock,
-    //     FechaAlta: req.body.FechaAlta,
-    //     Activo: req.body.Activo,
-    //   },
-    //   { where: { IdArticulo: req.params.id } }
-    // );
-    res.sendStatus(204).json(item);
+    res.sendStatus(204)//.json(item);
   } catch (err) {
     if (err instanceof ValidationError) {
       // si son errores de validación, los devolvemos

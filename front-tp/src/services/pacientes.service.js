@@ -27,4 +27,21 @@ async function Grabar(paciente){
     }
 }
 
-export default {Buscar, Grabar}
+const obtenerPorId = async (id) => {
+    const response = await axios.get(`${URL}/${id}`);
+    return response.data;
+};
+
+
+
+const actualizarPaciente = async (id, Paciente) => {
+    const response = await axios.put(`${URL}/${id}`, Paciente);
+    return response.data;
+};
+
+const eliminarPaciente = async (id) => {
+    const response = await axios.delete(`${URL}/${id}`);
+    return response.data;
+};
+
+export default {Buscar, Grabar, obtenerPorId, actualizarPaciente, eliminarPaciente}
