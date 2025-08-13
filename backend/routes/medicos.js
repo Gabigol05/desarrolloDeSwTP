@@ -111,14 +111,6 @@ router.get("/api/medicos/:Matricula", async function (req, res, next) {
 // });
 //agregar auth.authenticateJWT,
 router.post("/api/medicos/", async (req, res) => {
-
-
-  //login
-    // const { rol } = res.locals.user;
-    //   if (rol !== "admin") {
-    //     return res.status(403).json({ message: "usuario no autorizado!" });
-    //   }
-    
   try {
     let data = await db.medicos.create({
       Matricula: req.body.Matricula,
